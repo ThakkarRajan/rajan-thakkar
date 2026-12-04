@@ -13,7 +13,7 @@
     },
     {
       "identifier": "urn:air:rajan-thakkar-gules.vercel.app:resource:who-is-profile",
-      "displayName": "Who is Rajan Thakkar — profile with photo",
+      "displayName": "Who is Rajan Thakkar :  profile with photo",
       "type": "text/html",
       "url": "https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/",
       "representativeQueries": [

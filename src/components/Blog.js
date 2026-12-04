@@ -1,7 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../styles.css";
+import { parseBlogMarkdown } from "../utils/parseBlogMarkdown";
 import RevealOnScroll from "./RevealOnScroll";
 import Starfield from "./Starfield";
+
+const processBold = (text) => {
+  const parts = String(text).split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i}>{part.replace(/\*\*/g, "")}</strong>;
+    }
+    return part;
+  });
+};
 
 const SITE_ORIGIN = "https://rajan-thakkar-gules.vercel.app";
 const WHO_IS_URL = `${SITE_ORIGIN}/who-is-rajan-thakkar/`;
@@ -9,10 +20,12 @@ const WHO_IS_URL = `${SITE_ORIGIN}/who-is-rajan-thakkar/`;
 const blogPosts = [
   {
     id: 1,
-    title: "I've Worked With 50+ Clients. Here's What Actually Matters When Hiring a Developer",
+    title:
+      "I've Worked With 50+ Clients. Here's What Actually Matters When Hiring a Developer",
     date: "January 28, 2025",
     category: "For Clients",
-    excerpt: "After years of working with clients, I've seen what makes projects succeed or fail. Here's the honest truth about what you should really look for.",
+    excerpt:
+      "After years of working with clients, I've seen what makes projects succeed or fail. Here's the honest truth about what you should really look for.",
     content: `I've been on both sides - as a developer working with clients, and helping clients find the right developers. Let me share what I've learned from 50+ projects.
 
 **The Portfolio Test (It's Not What You Think)**
@@ -81,14 +94,15 @@ I've seen $500 projects fail and $50,000 projects succeed. The difference? The d
 
 **What's your experience been?** Have you hired developers before? What made the difference between a good experience and a bad one?`,
     tags: ["Hiring", "For Clients", "Developer Guide", "Business"],
-    readTime: "6 min read"
+    readTime: "6 min read",
   },
   {
     id: 2,
     title: "Why Full Stack Developers Are Worth the Investment",
     date: "January 27, 2025",
     category: "For Clients",
-    excerpt: "Understanding the value of hiring a full stack developer versus separate frontend and backend developers. Why versatility matters for your business.",
+    excerpt:
+      "Understanding the value of hiring a full stack developer versus separate frontend and backend developers. Why versatility matters for your business.",
     content: `As a business owner, you might wonder: should I hire separate frontend and backend developers, or invest in a full stack developer? Here's why full stack developers are often the better choice:
 
 **Cost Efficiency**
@@ -141,14 +155,16 @@ A good full stack developer can:
 
 Looking for a full stack developer who understands both code and business? Let's talk!`,
     tags: ["Full Stack", "For Clients", "Business Value", "Investment"],
-    readTime: "5 min read"
+    readTime: "5 min read",
   },
   {
     id: 3,
-    title: "I Spent 4 Hours Debugging This React Mistake. Don't Make the Same One",
+    title:
+      "I Spent 4 Hours Debugging This React Mistake. Don't Make the Same One",
     date: "January 26, 2025",
     category: "Learning",
-    excerpt: "True story: I spent half my day fixing something that should have taken 5 minutes. Here are the React mistakes that cost me hours (and how to avoid them).",
+    excerpt:
+      "True story: I spent half my day fixing something that should have taken 5 minutes. Here are the React mistakes that cost me hours (and how to avoid them).",
     content: `Last week, I spent 4 hours debugging a React component. The bug? I forgot to add a key prop to a list.
 
 4 hours. For a key prop.
@@ -246,14 +262,15 @@ Every developer makes these mistakes. The difference between junior and senior d
 
 **What's your most embarrassing React bug?** Share it in the comments - let's learn from each other's mistakes!`,
     tags: ["React", "Common Mistakes", "Tips", "Learning"],
-    readTime: "5 min read"
+    readTime: "5 min read",
   },
   {
     id: 4,
     title: "I Almost Quit Coding 3 Times. Here's What Kept Me Going",
     date: "January 25, 2025",
     category: "Productivity",
-    excerpt: "There were moments I wanted to throw my laptop out the window. But I didn't quit. Here's what got me through the tough times.",
+    excerpt:
+      "There were moments I wanted to throw my laptop out the window. But I didn't quit. Here's what got me through the tough times.",
     content: `I'm going to be honest with you: I almost quit coding three times.
 
 **The First Time:** I was stuck on a bug for 3 days. Nothing made sense. I thought "Maybe I'm just not cut out for this."
@@ -320,14 +337,16 @@ They didn't quit. They kept going. They asked for help. They celebrated small wi
 
 What's kept you going when you wanted to quit? Share your story - someone needs to hear it.`,
     tags: ["Motivation", "Learning", "Community", "Mental Health"],
-    readTime: "6 min read"
+    readTime: "6 min read",
   },
   {
     id: 5,
-    title: "I Used to Ask Bad Questions. Here's What I Learned About Getting Help",
+    title:
+      "I Used to Ask Bad Questions. Here's What I Learned About Getting Help",
     date: "January 23, 2025",
     category: "Productivity",
-    excerpt: "I used to ask 'why doesn't this work?' and wonder why no one helped me. Then I learned how to ask questions that actually get answers.",
+    excerpt:
+      "I used to ask 'why doesn't this work?' and wonder why no one helped me. Then I learned how to ask questions that actually get answers.",
     content: `I used to be terrible at asking for help.
 
 I'd post in Discord: "My code doesn't work. Help?"
@@ -413,11 +432,11 @@ The second question:
 
 **Pro Tips:**
 
-- **Format your code** — Use code blocks, proper indentation
-- **Be specific** — "useState isn't working" vs "useState hook isn't updating my component"
-- **Show effort** — List what you've tried
-- **Include errors** — The full error message, not just "it errors"
-- **Say thank you** — When someone helps, acknowledge it
+- **Format your code**: Use code blocks, proper indentation
+- **Be specific**: "useState isn't working" vs "useState hook isn't updating my component"
+- **Show effort**: List what you've tried
+- **Include errors**: The full error message, not just "it errors"
+- **Say thank you**: When someone helps, acknowledge it
 
 **The Result?**
 
@@ -431,14 +450,15 @@ When I started asking better questions:
 
 **What's the best question you've asked (or been asked)?** Share it - let's help each other ask better questions!`,
     tags: ["Communication", "Problem Solving", "Community", "Tips"],
-    readTime: "5 min read"
+    readTime: "5 min read",
   },
   {
     id: 6,
     title: "I Got My Code Torn Apart in a Review. Here's What I Learned",
     date: "January 20, 2025",
     category: "Collaboration",
-    excerpt: "My first code review was brutal. But it taught me more than any tutorial. Here's how to give and receive feedback that actually helps.",
+    excerpt:
+      "My first code review was brutal. But it taught me more than any tutorial. Here's how to give and receive feedback that actually helps.",
     content: `My first code review was... rough.
 
 I spent hours on a feature, submitted it for review, and got back 47 comments. Forty-seven.
@@ -518,12 +538,12 @@ The second review:
 
 **My Code Review Rules:**
 
-- **Be kind, not nice** — Real feedback helps more than empty praise
-- **Explain the why** — Help others understand, not just fix
-- **Ask questions** — Sometimes there's a reason for "bad" code
-- **Praise good work** — Positive feedback matters too
-- **Don't take it personally** — It's about the code, not you
-- **Learn from it** — Every review is a learning opportunity
+- **Be kind, not nice**: Real feedback helps more than empty praise
+- **Explain the why**: Help others understand, not just fix
+- **Ask questions**: Sometimes there's a reason for "bad" code
+- **Praise good work**: Positive feedback matters too
+- **Don't take it personally**: It's about the code, not you
+- **Learn from it**: Every review is a learning opportunity
 
 **The Result?**
 
@@ -537,14 +557,15 @@ After that brutal first review, I:
 
 **What's your code review story?** Have you had a review that changed how you code? Share it - let's learn from each other!`,
     tags: ["Code Review", "Collaboration", "Teamwork", "Communication"],
-    readTime: "6 min read"
+    readTime: "6 min read",
   },
   {
     id: 7,
     title: "I Have 5 Years of Experience and Still Feel Like a Fraud",
     date: "January 18, 2025",
     category: "Productivity",
-    excerpt: "I've been coding for years, shipped dozens of projects, and still sometimes think 'I don't know what I'm doing.' Here's how I deal with it.",
+    excerpt:
+      "I've been coding for years, shipped dozens of projects, and still sometimes think 'I don't know what I'm doing.' Here's how I deal with it.",
     content: `I'm going to tell you something I don't usually admit:
 
 Even after 5 years of coding, shipping multiple projects, and working with real clients... I still sometimes feel like a fraud.
@@ -621,14 +642,15 @@ Everyone feels like an imposter. The difference? Some people let it stop them. O
 
 **Have you experienced imposter syndrome?** How do you deal with it? Share your story - someone needs to hear they're not alone.`,
     tags: ["Mental Health", "Imposter Syndrome", "Growth", "Community"],
-    readTime: "5 min read"
+    readTime: "5 min read",
   },
   {
     id: 8,
     title: "The Best Free Resources for Developers (That Actually Helped Me)",
     date: "January 15, 2025",
     category: "Resources",
-    excerpt: "Learning to code doesn't have to be expensive. Here are the free resources that actually helped me grow as a developer - and can help you too.",
+    excerpt:
+      "Learning to code doesn't have to be expensive. Here are the free resources that actually helped me grow as a developer - and can help you too.",
     content: `There are so many resources out there, but which ones are actually worth your time? Here are the free resources that genuinely helped me:
 
 **Learning Platforms:**
@@ -673,14 +695,15 @@ Learn to use it properly - it's a game-changer for debugging.
 
 What free resources have helped you? Share them with fellow developers!`,
     tags: ["Resources", "Learning", "Free Tools", "Education"],
-    readTime: "6 min read"
+    readTime: "6 min read",
   },
   {
     id: 9,
     title: "Questions Every Client Should Ask Before Hiring a Developer",
     date: "January 22, 2025",
     category: "For Clients",
-    excerpt: "Make sure you're hiring the right developer for your project. Here are essential questions to ask before making your decision.",
+    excerpt:
+      "Make sure you're hiring the right developer for your project. Here are essential questions to ask before making your decision.",
     content: `Hiring a developer is a big decision. To ensure you're making the right choice, here are crucial questions every client should ask:
 
 **About Experience and Skills:**
@@ -769,14 +792,16 @@ What free resources have helped you? Share them with fellow developers!`,
 
 Ready to discuss your project? Let's have a conversation about your needs!`,
     tags: ["Hiring", "For Clients", "Questions", "Business"],
-    readTime: "7 min read"
+    readTime: "7 min read",
   },
   {
     id: 10,
-    title: "Why Your Business Needs a Developer Who Understands Both Code and Business",
+    title:
+      "Why Your Business Needs a Developer Who Understands Both Code and Business",
     date: "January 20, 2025",
     category: "For Clients",
-    excerpt: "The best developers don't just write code - they understand your business goals and help you achieve them. Here's why this matters.",
+    excerpt:
+      "The best developers don't just write code - they understand your business goals and help you achieve them. Here's why this matters.",
     content: `When hiring a developer, technical skills are important - but they're not everything. The best developers understand both code and business. Here's why this matters:
 
 **Business-Aware Developers:**
@@ -857,8 +882,8 @@ Ready to discuss your project? Let's have a conversation about your needs!`,
 
 Looking for a developer who understands both code and business? Let's discuss how I can help achieve your goals!`,
     tags: ["Business", "For Clients", "Strategy", "Value"],
-    readTime: "6 min read"
-  }
+    readTime: "6 min read",
+  },
 ];
 
 function postSlug(title) {
@@ -890,10 +915,14 @@ const Blog = () => {
   const blogPostRef = useRef(null);
   const blogSectionRef = useRef(null);
 
-  const categories = ["All", ...new Set(blogPosts.map(post => post.category))];
-  const filteredPosts = filterCategory === "All" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === filterCategory);
+  const categories = [
+    "All",
+    ...new Set(blogPosts.map((post) => post.category)),
+  ];
+  const filteredPosts =
+    filterCategory === "All"
+      ? blogPosts
+      : blogPosts.filter((post) => post.category === filterCategory);
 
   useEffect(() => {
     const match = window.location.hash.match(/^#blog-post-(\d+)$/);
@@ -904,14 +933,15 @@ const Blog = () => {
         return;
       }
     }
-    if (window.location.hash === '#blog' && blogSectionRef.current) {
+    if (window.location.hash === "#blog" && blogSectionRef.current) {
       setTimeout(() => {
-        const elementPosition = blogSectionRef.current.getBoundingClientRect().top;
+        const elementPosition =
+          blogSectionRef.current.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - 100;
-        
+
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: "smooth",
         });
       }, 100);
     }
@@ -921,7 +951,10 @@ const Blog = () => {
   useEffect(() => {
     if (selectedPost && blogPostRef.current) {
       setTimeout(() => {
-        blogPostRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        blogPostRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       }, 100);
     }
   }, [selectedPost]);
@@ -929,12 +962,12 @@ const Blog = () => {
   const closePost = () => {
     setSelectedPost(null);
     // Update URL hash back to blog section
-    window.history.pushState(null, '', '#blog');
+    window.history.pushState(null, "", "#blog");
     // Scroll to blog section
     setTimeout(() => {
-      const blogSection = document.getElementById('blog');
+      const blogSection = document.getElementById("blog");
       if (blogSection) {
-        blogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        blogSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }, 100);
   };
@@ -943,32 +976,41 @@ const Blog = () => {
     return (
       <>
         <Starfield />
-        <article ref={blogPostRef} className="blog-post-view" itemScope itemType="https://schema.org/BlogPosting">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              "headline": selectedPost.title,
-              "description": selectedPost.excerpt,
-              "datePublished": selectedPost.date,
-              "author": blogSchemaAuthor,
-              "publisher": {
-                "@type": "Person",
-                "name": "Rajan Thakkar",
-                "url": "https://rajan-thakkar-gules.vercel.app",
-                "image": "https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-og.jpg"
-              },
-              "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": `${SITE_ORIGIN}${postPermalink(selectedPost)}`
-              },
-              "articleSection": selectedPost.category,
-              "keywords": selectedPost.tags.join(", "),
-              "inLanguage": "en-US",
-              "url": `${SITE_ORIGIN}${postPermalink(selectedPost)}`,
-              "wordCount": selectedPost.content.split(/\s+/).length
-            })
-          }} />
+        <article
+          ref={blogPostRef}
+          className="blog-post-view"
+          itemScope
+          itemType="https://schema.org/BlogPosting"
+        >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                headline: selectedPost.title,
+                description: selectedPost.excerpt,
+                datePublished: selectedPost.date,
+                author: blogSchemaAuthor,
+                publisher: {
+                  "@type": "Person",
+                  name: "Rajan Thakkar",
+                  url: "https://rajan-thakkar-gules.vercel.app",
+                  image:
+                    "https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-og.jpg",
+                },
+                mainEntityOfPage: {
+                  "@type": "WebPage",
+                  "@id": `${SITE_ORIGIN}${postPermalink(selectedPost)}`,
+                },
+                articleSection: selectedPost.category,
+                keywords: selectedPost.tags.join(", "),
+                inLanguage: "en-US",
+                url: `${SITE_ORIGIN}${postPermalink(selectedPost)}`,
+                wordCount: selectedPost.content.split(/\s+/).length,
+              }),
+            }}
+          />
           <div className="blog-post-container">
             <button className="back-button" onClick={closePost}>
               ← Back to Blog
@@ -976,14 +1018,6 @@ const Blog = () => {
             <header className="blog-post-header">
               <span className="blog-category">{selectedPost.category}</span>
               <h1 itemProp="headline">{selectedPost.title}</h1>
-              <p className="blog-byline">
-                By{" "}
-                <span itemProp="author" itemScope itemType="https://schema.org/Person">
-                  <a href={WHO_IS_URL} itemProp="url">
-                    <span itemProp="name">Rajan Thakkar</span>
-                  </a>
-                </span>
-              </p>
               <div className="blog-meta">
                 <time itemProp="datePublished" dateTime={selectedPost.date}>
                   {selectedPost.date}
@@ -993,49 +1027,63 @@ const Blog = () => {
               </div>
               <div className="blog-tags">
                 {selectedPost.tags.map((tag, index) => (
-                  <span key={index} className="tag">{tag}</span>
+                  <span key={index} className="tag">
+                    {tag}
+                  </span>
                 ))}
               </div>
             </header>
             <div className="blog-post-content" itemProp="articleBody">
-              {selectedPost.content.split('\n\n').map((paragraph, index) => {
-                // Convert markdown bold (**text**) to HTML
-                const processBold = (text) => {
-                  const parts = text.split(/(\*\*.*?\*\*)/g);
-                  return parts.map((part, i) => {
-                    if (part.startsWith('**') && part.endsWith('**')) {
-                      const boldText = part.replace(/\*\*/g, '');
-                      return <strong key={i}>{boldText}</strong>;
-                    }
-                    return part;
-                  });
-                };
-
-                if (paragraph.startsWith('**') && paragraph.endsWith('**') && paragraph.split('**').length === 3) {
-                  // Single line heading with **
-                  const text = paragraph.replace(/\*\*/g, '');
-                  return <h3 key={index} className="blog-subheading">{text}</h3>;
+              {parseBlogMarkdown(selectedPost.content).map((block, index) => {
+                if (block.type === "h2") {
+                  return (
+                    <h2 key={index} className="blog-heading">
+                      {block.text}
+                    </h2>
+                  );
                 }
-                if (paragraph.startsWith('- ')) {
-                  const items = paragraph.split('\n').filter(item => item.startsWith('- '));
+                if (block.type === "h3") {
+                  return (
+                    <h3 key={index} className="blog-subheading">
+                      {block.text}
+                    </h3>
+                  );
+                }
+                if (block.type === "ul") {
                   return (
                     <ul key={index} className="blog-list">
-                      {items.map((item, i) => (
-                        <li key={i}>{processBold(item.replace('- ', ''))}</li>
+                      {block.items.map((item, i) => (
+                        <li key={i}>{processBold(item)}</li>
                       ))}
                     </ul>
                   );
                 }
-                return <p key={index} className="blog-paragraph">{processBold(paragraph)}</p>;
+                if (block.type === "code") {
+                  return (
+                    <pre key={index} className="blog-code">
+                      <code>{block.content}</code>
+                    </pre>
+                  );
+                }
+                return (
+                  <p key={index} className="blog-paragraph">
+                    {processBold(block.text)}
+                  </p>
+                );
               })}
             </div>
             <footer className="blog-post-footer">
               <meta itemProp="publisher" content="Rajan Thakkar" />
               <meta itemProp="articleSection" content={selectedPost.category} />
-              <meta itemProp="keywords" content={selectedPost.tags.join(", ")} />
+              <meta
+                itemProp="keywords"
+                content={selectedPost.tags.join(", ")}
+              />
               <p className="blog-post-permalink">
                 Permalink:{" "}
-                <a href={postPermalink(selectedPost)}>{`${SITE_ORIGIN}${postPermalink(selectedPost)}`}</a>
+                <a
+                  href={postPermalink(selectedPost)}
+                >{`${SITE_ORIGIN}${postPermalink(selectedPost)}`}</a>
               </p>
               <button className="back-button" onClick={closePost}>
                 ← Back to Blog
@@ -1054,63 +1102,73 @@ const Blog = () => {
         <div className="blog-header-wrapper">
           <h2 className="section-title">Developer blog</h2>
           <p className="section-subtitle">
-            Articles by <strong>Rajan Thakkar</strong>, full stack developer in Toronto—tips and lessons for fellow developers, clients, and teams building
-            web and mobile products.{" "}
+            Articles by <strong>Rajan Thakkar</strong>, full stack developer in
+            Toronto, tips and lessons for fellow developers, clients, and teams
+            building web and mobile products.{" "}
             <a href="/blog/" className="blog-index-link">
               Open blog index (full articles)
             </a>
             .
           </p>
         </div>
-        
+
         <RevealOnScroll>
           <div className="blog-filters">
-            {categories.map(category => (
+            {categories.map((category) => (
               <button
                 key={category}
-                className={`filter-btn ${filterCategory === category ? 'active' : ''}`}
+                className={`filter-btn ${filterCategory === category ? "active" : ""}`}
                 onClick={() => setFilterCategory(category)}
               >
                 {category}
               </button>
             ))}
           </div>
+        </RevealOnScroll>
 
-          <div className="blog-grid">
-            {filteredPosts.map(post => (
-              <article 
-                key={post.id} 
+        <div className="blog-grid">
+            {filteredPosts.map((post) => (
+              <article
+                key={post.id}
                 className="blog-card"
-                itemScope 
+                itemScope
                 itemType="https://schema.org/BlogPosting"
               >
-                <script type="application/ld+json" dangerouslySetInnerHTML={{
-                  __html: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "BlogPosting",
-                    "headline": post.title,
-                    "description": post.excerpt,
-                    "datePublished": post.date,
-                    "author": blogSchemaAuthor,
-                    "publisher": {
-                      "@type": "Person",
-                      "name": "Rajan Thakkar",
-                      "url": "https://rajan-thakkar-gules.vercel.app",
-                      "image": "https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-og.jpg"
-                    },
-                    "mainEntityOfPage": {
-                      "@type": "WebPage",
-                      "@id": `${SITE_ORIGIN}${postPermalink(post)}`
-                    },
-                    "articleSection": post.category,
-                    "keywords": post.tags.join(", "),
-                    "inLanguage": "en-US",
-                    "url": `${SITE_ORIGIN}${postPermalink(post)}`
-                  })
-                }} />
+                <script
+                  type="application/ld+json"
+                  dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "BlogPosting",
+                      headline: post.title,
+                      description: post.excerpt,
+                      datePublished: post.date,
+                      author: blogSchemaAuthor,
+                      publisher: {
+                        "@type": "Person",
+                        name: "Rajan Thakkar",
+                        url: "https://rajan-thakkar-gules.vercel.app",
+                        image:
+                          "https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-og.jpg",
+                      },
+                      mainEntityOfPage: {
+                        "@type": "WebPage",
+                        "@id": `${SITE_ORIGIN}${postPermalink(post)}`,
+                      },
+                      articleSection: post.category,
+                      keywords: post.tags.join(", "),
+                      inLanguage: "en-US",
+                      url: `${SITE_ORIGIN}${postPermalink(post)}`,
+                    }),
+                  }}
+                />
                 <div className="blog-card-header">
                   <span className="blog-card-category">{post.category}</span>
-                  <time itemProp="datePublished" dateTime={post.date} className="blog-card-date">
+                  <time
+                    itemProp="datePublished"
+                    dateTime={post.date}
+                    className="blog-card-date"
+                  >
                     {post.date}
                   </time>
                 </div>
@@ -1120,16 +1178,12 @@ const Blog = () => {
                 <p className="blog-card-excerpt" itemProp="description">
                   {post.excerpt}
                 </p>
-                <p className="blog-card-byline">
-                  By{" "}
-                  <span itemProp="author" itemScope itemType="https://schema.org/Person">
-                    <span itemProp="name">Rajan Thakkar</span>
-                  </span>
-                </p>
                 <div className="blog-card-footer">
                   <div className="blog-card-tags">
                     {post.tags.slice(0, 3).map((tag, index) => (
-                      <span key={index} className="blog-tag-small">{tag}</span>
+                      <span key={index} className="blog-tag-small">
+                        {tag}
+                      </span>
                     ))}
                   </div>
                   <div className="blog-card-meta">
@@ -1148,8 +1202,7 @@ const Blog = () => {
                 <meta itemProp="keywords" content={post.tags.join(", ")} />
               </article>
             ))}
-          </div>
-        </RevealOnScroll>
+        </div>
 
         <div className="wave-overlay">
           <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
@@ -1166,4 +1219,3 @@ const Blog = () => {
 };
 
 export default Blog;
-

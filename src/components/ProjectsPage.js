@@ -136,7 +136,7 @@ const projects = [
         "Job seekers needed to adapt resumes quickly per role without juggling multiple files or losing version control.",
       solution:
         "Built a full-stack app with guided editing, AI-assisted tailoring, and reliable export to common hiring formats.",
-      role: "End-to-end product development — architecture, UI, APIs, and deployment.",
+      role: "End-to-end product development: architecture, UI, APIs, and deployment.",
       outcome:
         "A polished, production-ready tool teams and individuals can use to ship tailored applications faster.",
     },
@@ -148,7 +148,7 @@ const projects = [
     type: "Web App",
     tags: ["React", "Node.js", "AI", "Admin", "Healthcare"],
     description:
-      "End-to-end platform for an AI-assisted medical care staffing agency—public website, facility tools, and admin backend built from scratch.",
+      "Platform for a medical staffing agency: public site, facility tools, and admin backend.",
     liveUrl: "https://zapphir.com",
     repoUrl: null,
     image: "/images/projects/zapphir.svg",
@@ -156,10 +156,10 @@ const projects = [
     priority: 2,
     caseStudy: {
       problem:
-        "Healthcare staffing needed a single system for facilities to request coverage, internal teams to coordinate placements, and leadership to oversee operations—without duct-taping spreadsheets and disconnected tools.",
+        "Healthcare staffing needed one system for coverage requests, placements, and ops instead of spreadsheets and scattered tools.",
       solution:
         "Shipped a full-stack product from scratch: marketing site, authenticated admin and facility experiences, and APIs supporting AI-assisted workflows for medical staffing.",
-      role: "Full-stack ownership—architecture, backend, admin UI, public site, and deployment.",
+      role: "Full-stack ownership: architecture, backend, admin UI, public site, and deployment.",
       outcome:
         "A production-ready agency stack on zapphir.com with clear separation between public, facility, and admin surfaces and room to scale staffing operations.",
     },
@@ -171,7 +171,7 @@ const projects = [
     type: "Business Website",
     tags: ["React", "Responsive", "SEO", "Booking UX"],
     description:
-      "Marketing site for an Ahmedabad bridal makeup and salon brand—services, portfolio, pricing, reviews, blog, and trial / WhatsApp booking paths.",
+      "Marketing site for an Ahmedabad bridal makeup and salon brand, services, portfolio, pricing, reviews, blog, and trial / WhatsApp booking paths.",
     liveUrl: "https://harmony-salon.vercel.app/",
     repoUrl: null,
     image: HARMONY_SALON_IMAGE,
@@ -182,9 +182,44 @@ const projects = [
         "The salon needed a premium, trustworthy web presence that converts brides researching packages and price lists into booked trials and WhatsApp inquiries.",
       solution:
         "Built a fast, mobile-first experience with clear service sections, social proof, structured pricing cues, and prominent CTAs aligned with how clients actually book.",
-      role: "End-to-end site build—layout, content structure, performance, and deployment to production.",
+      role: "End-to-end site build, layout, content structure, performance, and deployment to production.",
       outcome:
         "A polished presence at harmony-salon.vercel.app that showcases signature services and makes it easy to start a conversation or book a trial.",
+    },
+  },
+  {
+    id: "snapcycle",
+    title: "SnapCycle",
+    filterKey: FILTER.MOBILE,
+    type: "Mobile App",
+    tags: ["iOS", "Android", "AI", "SnapCycle"],
+    description:
+      "Photo an item, get municipality-specific sorting (recycle, compost, ecocentre). Maps, reminders, and impact tracking.",
+    liveUrl: "https://www.snapcycle.ca/",
+    repoUrl: null,
+    image: CIRCUIT_APP_IMAGE,
+    thumbObjectFit: "contain",
+    priority: 4,
+    storeLinks: [
+      {
+        href: "https://play.google.com/store/apps/details?id=com.mobile.snapcycle",
+        label: "Google Play",
+        icon: "google-play",
+      },
+      {
+        href: "https://apps.apple.com/ca/app/snapcycle/id1661385907",
+        label: "App Store",
+        icon: "app-store",
+      },
+    ],
+    caseStudy: {
+      problem:
+        "Waste rules change by municipality. PDFs and guesswork at the bin hurt diversion.",
+      solution:
+        "Shipped the SnapCycle consumer apps with photo-based guidance, local rules, maps, and reminders.",
+      role: "Full stack mobile at SnapCycle: delivery, integrations, work with design and backend.",
+      outcome:
+        "Live on snapcycle.ca, Google Play, and the App Store for partner municipalities.",
     },
   },
   {
@@ -194,8 +229,8 @@ const projects = [
     type: "Mobile App",
     tags: ["iOS", "Android", "AI", "SnapCycle"],
     description:
-      "SnapCycle's consumer app: photograph an item and get municipality-accurate sorting guidance (recycling, compost, ecocentre, and more)—maps, reminders, and gamified impact.",
-    liveUrl: null,
+      "SnapCycle's Circuit app: one photo, sorting guidance for your municipality. Maps and reminders included.",
+    liveUrl: "https://www.snapcycle.ca/",
     repoUrl: null,
     image: CIRCUIT_APP_IMAGE,
     thumbObjectFit: "contain",
@@ -203,23 +238,22 @@ const projects = [
     storeLinks: [
       {
         href: "https://play.google.com/store/apps/details?id=com.snapcycle.circuit",
-        label: "Google Play",
+        label: "Google Play (Circuit)",
         icon: "google-play",
       },
       {
         href: "https://apps.apple.com/ca/app/circuit-sort-it-in-one-photo/id6756132167",
-        label: "App Store",
+        label: "App Store (Circuit)",
         icon: "app-store",
       },
     ],
     caseStudy: {
-      problem:
-        "Residents struggle to sort waste correctly when rules differ by municipality—long PDFs and guesswork at the bin hurt diversion rates and education.",
+      problem: "Same sorting confusion, packaged for Circuit-branded rollouts.",
       solution:
-        "Built a cross-platform mobile experience with photo-based guidance, local rules, maps for drop-off points, reminders, and engagement features aligned with partner programs.",
-      role: "Full stack mobile development at SnapCycle—product delivery, integrations, and iteration with design and backend.",
+        "Cross-platform Circuit build with photo guidance, local rules, and partner program hooks.",
+      role: "Full stack mobile at SnapCycle with design and backend.",
       outcome:
-        "Live on Google Play and the App Store for partnered municipalities, with a clear photo-to-instruction loop and ongoing releases for UX, offline behavior, and performance.",
+        "Circuit listed on Google Play and the App Store for partnered municipalities.",
     },
   },
   {
@@ -239,8 +273,8 @@ const projects = [
       problem:
         "Text locked in images, videos, and other apps is awkward to retype, and cloud OCR tools send that screen content off the machine.",
       solution:
-        "Shipped Screen Text — menu bar app with region capture, on-device Vision OCR, global shortcut (⌘⇧2), local history, and a DMG for install without Xcode.",
-      role: "Product and native macOS development — SwiftUI, AppKit, capture, OCR, branding, and release packaging.",
+        "Shipped Screen Text, a menu bar app with region capture, on-device Vision OCR, global shortcut (⌘⇧2), local history, and a DMG for install without Xcode.",
+      role: "Product and native macOS development: SwiftUI, AppKit, capture, OCR, branding, and release packaging.",
       outcome:
         "Open source at github.com/ThakkarRajan/screentext. Recognition stays on the Mac; paste with ⌘V. macOS 14+ (Sonoma).",
     },
@@ -258,7 +292,7 @@ const projects = [
     image: "/images/projects/caliber-dashboard.svg",
     priority: 6,
     internalNote:
-      "Internal client tool — live demo and technical walkthrough available on request.",
+      "Internal client tool. Live demo and technical walkthrough available on request.",
     contactCta: true,
     caseStudy: {
       problem:
@@ -377,7 +411,7 @@ const ProjectsPage = () => {
 
   const sorted = useMemo(
     () => [...projects].sort((a, b) => (a.priority || 99) - (b.priority || 99)),
-    []
+    [],
   );
 
   const visible = useMemo(() => {
@@ -389,14 +423,18 @@ const ProjectsPage = () => {
     <>
       <Starfield />
 
-      <section id="projects" className="projects-section" aria-labelledby="projects-heading">
+      <section
+        id="projects"
+        className="projects-section"
+        aria-labelledby="projects-heading"
+      >
         <header className="projects-section-header">
           <h2 id="projects-heading" className="section-title">
             My Projects
           </h2>
           <p className="projects-intro">
-            Full-stack web apps, client websites, mobile work, and native Mac tools — React, Node.js, and Swift.
-            Filter by type or open live demos and source where available.
+            Web apps, client sites, mobile, and Mac tools. React, Node.js,
+            Swift. Filter by type or open demos and repos where listed.
           </p>
         </header>
 
@@ -415,7 +453,9 @@ const ProjectsPage = () => {
                 onClick={() => setActiveFilter(id)}
                 aria-pressed={activeFilter === id}
               >
-                {FilterIcon ? <FilterIcon className="project-filter-icon" aria-hidden /> : null}
+                {FilterIcon ? (
+                  <FilterIcon className="project-filter-icon" aria-hidden />
+                ) : null}
                 <span>{label}</span>
               </button>
             );
@@ -449,14 +489,18 @@ const ProjectsPage = () => {
                       loading="lazy"
                       decoding="async"
                       className={`project-card-thumb-img${
-                        project.thumbObjectFit === "contain" ? " project-card-thumb-img--contain" : ""
+                        project.thumbObjectFit === "contain"
+                          ? " project-card-thumb-img--contain"
+                          : ""
                       }`}
                     />
                   </div>
                   <div className="project-card-body">
                     <div className="project-card-meta">
                       <span className="project-type-badge">
-                        {TypeIcon ? <TypeIcon className="project-type-icon" aria-hidden /> : null}
+                        {TypeIcon ? (
+                          <TypeIcon className="project-type-icon" aria-hidden />
+                        ) : null}
                         {project.type}
                       </span>
                     </div>
@@ -471,12 +515,18 @@ const ProjectsPage = () => {
                           <li key={tag}>
                             <span className="project-tag">
                               {tag === "PDF / Word" ? (
-                                <span className="project-tag-icon-pair" aria-hidden>
+                                <span
+                                  className="project-tag-icon-pair"
+                                  aria-hidden
+                                >
                                   <FaFilePdf />
                                   <FaFileWord />
                                 </span>
                               ) : TagIcon ? (
-                                <TagIcon className="project-tag-icon" aria-hidden />
+                                <TagIcon
+                                  className="project-tag-icon"
+                                  aria-hidden
+                                />
                               ) : null}
                               {tag}
                             </span>
@@ -485,25 +535,55 @@ const ProjectsPage = () => {
                       })}
                     </ul>
                     {project.internalNote && (
-                      <p className="project-internal-note">{project.internalNote}</p>
+                      <p className="project-internal-note">
+                        {project.internalNote}
+                      </p>
                     )}
                     <div className="project-cta-row">
+                      {project.liveUrl && project.storeLinks?.length ? (
+                        <a
+                          className="btn btn-project-secondary project-cta-link"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open website: ${project.title}`}
+                        >
+                          <FiGlobe
+                            className="project-cta-icon"
+                            aria-hidden
+                          />
+                          <span>
+                            {project.id === "snapcycle"
+                              ? "snapcycle.ca"
+                              : "Website"}
+                          </span>
+                        </a>
+                      ) : null}
                       {project.storeLinks?.length ? (
                         <div className="project-store-row">
                           {project.storeLinks.map((link, i) => {
-                            const Icon = link.icon ? STORE_LINK_ICONS[link.icon] : null;
+                            const Icon = link.icon
+                              ? STORE_LINK_ICONS[link.icon]
+                              : null;
                             return (
                               <a
                                 key={link.href}
                                 className={`${
-                                  i === 0 ? "btn btn-project-primary" : "btn btn-project-secondary"
+                                  i === 0
+                                    ? "btn btn-project-primary"
+                                    : "btn btn-project-secondary"
                                 } project-store-link`}
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`${link.label}: ${project.title}`}
                               >
-                                {Icon ? <Icon className="project-cta-icon" aria-hidden /> : null}
+                                {Icon ? (
+                                  <Icon
+                                    className="project-cta-icon"
+                                    aria-hidden
+                                  />
+                                ) : null}
                                 <span>{link.label}</span>
                               </a>
                             );
@@ -518,7 +598,10 @@ const ProjectsPage = () => {
                           rel="noopener noreferrer"
                           aria-label={`Open live demo: ${project.title}`}
                         >
-                          <FiExternalLink className="project-cta-icon" aria-hidden />
+                          <FiExternalLink
+                            className="project-cta-icon"
+                            aria-hidden
+                          />
                           <span>Live demo</span>
                         </a>
                       ) : null}
@@ -531,7 +614,9 @@ const ProjectsPage = () => {
                           aria-label={`View source code: ${project.title}`}
                         >
                           <SiGithub className="project-cta-icon" aria-hidden />
-                          <span>{project.liveUrl ? "Source code" : "View code"}</span>
+                          <span>
+                            {project.liveUrl ? "Source code" : "View code"}
+                          </span>
                         </a>
                       ) : null}
                       {project.contactCta && (
@@ -547,7 +632,10 @@ const ProjectsPage = () => {
                     {schemaUrl ? (
                       <meta itemProp="url" content={schemaUrl} />
                     ) : null}
-                    <meta itemProp="applicationCategory" content={project.type} />
+                    <meta
+                      itemProp="applicationCategory"
+                      content={project.type}
+                    />
                     {project.caseStudy && (
                       <details className="project-case-study">
                         <summary className="project-case-study-summary">

@@ -1,8 +1,8 @@
-# Rajan Thakkar — portfolio
+# Rajan Thakkar": "portfolio
 
 My site: [rajan-thakkar-gules.vercel.app](https://rajan-thakkar-gules.vercel.app/)
 
-Some profiles say **Thakkar Rajan** — same person. I'm a full stack developer in Toronto.
+Some profiles say **Thakkar Rajan**": "same person. I'm a full stack developer in Toronto.
 
 Video walkthrough: [YouTube](https://www.youtube.com/watch?v=3dPKNPodXXU)
 
@@ -27,10 +27,10 @@ React 19, Create React App, plain CSS, EmailJS, react-icons. Deployed on Vercel.
 
 ## SEO files (if you're poking around)
 
-- `public/index.html` — meta tags + JSON-LD
+- `public/index.html`": "meta tags + JSON-LD
 - `public/llms.txt`
 - `public/sitemap.xml` (points at `sitemap-pages.xml` and `sitemap-image.xml`)
-- `public/sitemap.html` — human-readable link list
+- `public/sitemap.html`": "human-readable link list
 - Don't delete `public/google529ff53728bd0410.html` or the Google meta tag in `index.html` after Search Console verification
 
 After you change blog posts:
@@ -65,7 +65,7 @@ npm run build
 
 - [rajanthakkar100@gmail.com](mailto:rajanthakkar100@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/rajan-thakkar-dev/)
-- [GitHub — ThakkarRajan](https://github.com/ThakkarRajan) / [thakkarrajan](https://github.com/thakkarrajan)
+- [GitHub": "ThakkarRajan](https://github.com/ThakkarRajan) / [thakkarrajan](https://github.com/thakkarrajan)
 - [X @rajanthakkar_](https://x.com/rajanthakkar_)
 
 Repo: [github.com/ThakkarRajan/rajan-thakkar](https://github.com/ThakkarRajan/rajan-thakkar)

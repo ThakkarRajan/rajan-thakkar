@@ -1,4 +1,4 @@
-# Rajan Thakkar — rajan-thakkar-gules.vercel.app
+# Rajan Thakkar": "rajan-thakkar-gules.vercel.app
 
 > Official portfolio of **Rajan Thakkar** (also listed as **Thakkar Rajan** on some profiles): full stack developer in Toronto, Ontario, Canada. Primary stack: React, Node.js, TypeScript, web and mobile products. This site is a single-page app; in-page sections use URL fragments (`#projects`, `#blog`, etc.).
 
@@ -10,7 +10,7 @@ This file (`/llms.txt`) is the machine-oriented entry point for assistants and A
 - [Home / hero](https://rajan-thakkar-gules.vercel.app/#hero-section): Name, role (Full Stack Developer), location (Toronto, Canada), tech focus.
 - [Journey / timeline](https://rajan-thakkar-gules.vercel.app/#timeline): Experience and education highlights.
 - [Projects](https://rajan-thakkar-gules.vercel.app/#projects): Portfolio case studies and links to live demos or repositories where public.
-- [Zapphir](https://zapphir.com): AI-assisted medical care staffing platform (public site, facility tools, admin backend)—built from scratch by Rajan Thakkar; also listed on the portfolio grid.
+- [Zapphir](https://zapphir.com): AI-assisted medical care staffing platform (public site, facility tools, admin backend), built from scratch by Rajan Thakkar; also listed on the portfolio grid.
 - [Resume](https://rajan-thakkar-gules.vercel.app/#resume): Resume preview and PDF download.
 - [Contact](https://rajan-thakkar-gules.vercel.app/#contact): Email, phone, contact form, direct hire / collaboration inquiries.
 - [Developer blog](https://rajan-thakkar-gules.vercel.app/blog/): Long-form articles (hiring, React, career topics) by Rajan Thakkar. Each article is a real URL under `/blog/`, so search engines can index the full text. The on-site section is also at [https://rajan-thakkar-gules.vercel.app/#blog](https://rajan-thakkar-gules.vercel.app/#blog).

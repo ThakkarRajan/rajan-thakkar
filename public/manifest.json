@@ -1,23 +1,23 @@
 {
-  "short_name": "Rajan Thakkar",
-  "name": "Rajan Thakkar | Full Stack Developer | rajan-thakkar-gules.vercel.app",
-  "description": "Official portfolio of Rajan Thakkar (Thakkar Rajan), full stack developer in Toronto—projects, resume, blog, contact.",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any"
-    }
-  ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+ "short_name": "Rajan Thakkar",
+ "name": "Rajan Thakkar | Full Stack Developer | rajan-thakkar-gules.vercel.app",
+ "description": "Official portfolio of Rajan Thakkar (Thakkar Rajan), full stack developer in Toronto, projects, resume, blog, contact.",
+ "icons": [
+ {
+ "src": "icon-192.png",
+ "type": "image/png",
+ "sizes": "192x192",
+ "purpose": "any"
+ },
+ {
+ "src": "icon-512.png",
+ "type": "image/png",
+ "sizes": "512x512",
+ "purpose": "any"
+ }
+ ],
+ "start_url": ".",
+ "display": "standalone",
+ "theme_color": "#000000",
+ "background_color": "#ffffff"
 }

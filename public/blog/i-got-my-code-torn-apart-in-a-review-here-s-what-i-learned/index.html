@@ -25,8 +25,12 @@
     a { color: #8ecbff; }
     h1 { line-height: 1.25; font-size: 2rem; margin: 0.5rem 0 1rem; }
     h2 { font-size: 1.25rem; margin: 1.75rem 0 0.75rem; line-height: 1.3; }
-    article ul { padding-left: 1.25rem; }
-    article li { margin-bottom: 0.35rem; }
+    article p { margin: 0 0 1rem; line-height: 1.7; }
+    article h3.article-subheading { font-size: 1.05rem; color: #8ecbff; margin: 1.25rem 0 0.5rem; font-weight: 600; line-height: 1.35; }
+    article ul { padding-left: 1.25rem; margin: 0.35rem 0 1.15rem; }
+    article li { margin-bottom: 0.5rem; line-height: 1.6; }
+    article pre.article-code { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; margin: 0.75rem 0 1.15rem; }
+    article pre.article-code code { font-size: 0.88rem; line-height: 1.55; white-space: pre-wrap; }
     .meta { color: #b7b7c4; }
     .site-nav { margin-bottom: 1.5rem; font-size: 0.95rem; }
     .site-footer { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.5rem; padding-top: 1.25rem; color: #b7b7c4; font-size: 0.9rem; text-align: center; }
@@ -49,7 +53,6 @@
     <article>
       <p class="meta">Collaboration · <time datetime="2025-01-20">January 20, 2025</time> · 6 min read</p>
       <h1>I Got My Code Torn Apart in a Review. Here's What I Learned</h1>
-      <p>By <a href="https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/">Rajan Thakkar</a> (<a href="https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/">Thakkar Rajan</a>), full stack developer in Toronto.</p>
       <p>My first code review was... rough.</p>
 <p>I spent hours on a feature, submitted it for review, and got back 47 comments. Forty-seven.</p>
 <p>My first thought: &quot;They hate my code. They hate me.&quot;</p>
@@ -79,14 +82,18 @@
 <h2>4. Learn, Don't Defend</h2>
 <p>Your first instinct might be to defend your code. Resist it. Instead, ask: &quot;What can I learn from this?&quot;</p>
 <h2>Real Example:</h2>
-<p><strong>Bad Review:</strong><br />&quot;Your code is messy. Fix it.&quot;</p>
-<p><strong>Good Review:</strong><br />&quot;Great work on the feature! I noticed a few things that could help:<br />- Line 15: Consider extracting this logic into a helper function for reusability<br />- Line 32: This might cause a race condition. Have you considered using async/await?<br />- Overall: The logic is solid, just needs some refactoring for maintainability&quot;</p>
+<h3 class="article-subheading">Bad Review</h3>
+<p>&quot;Your code is messy. Fix it.&quot;</p>
+<p><strong>Good Review:</strong><br />&quot;Great work on the feature! I noticed a few things that could help:</p>
+<ul><li>Line 15: Consider extracting this logic into a helper function for reusability</li><li>Line 32: This might cause a race condition. Have you considered using async/await?</li><li>Overall: The logic is solid, just needs some refactoring for maintainability&quot;</li></ul>
 <h2>The Difference?</h2>
-<p>The second review:<br />- Acknowledges what's good<br />- Explains WHY changes are needed<br />- Provides actionable feedback<br />- Maintains a positive tone</p>
+<p>The second review:</p>
+<ul><li>Acknowledges what's good</li><li>Explains WHY changes are needed</li><li>Provides actionable feedback</li><li>Maintains a positive tone</li></ul>
 <h2>My Code Review Rules:</h2>
-<ul><li><strong>Be kind, not nice</strong> — Real feedback helps more than empty praise</li><li><strong>Explain the why</strong> — Help others understand, not just fix</li><li><strong>Ask questions</strong> — Sometimes there's a reason for &quot;bad&quot; code</li><li><strong>Praise good work</strong> — Positive feedback matters too</li><li><strong>Don't take it personally</strong> — It's about the code, not you</li><li><strong>Learn from it</strong> — Every review is a learning opportunity</li></ul>
+<ul><li><strong>Be kind, not nice</strong>: Real feedback helps more than empty praise</li><li><strong>Explain the why</strong>: Help others understand, not just fix</li><li><strong>Ask questions</strong>: Sometimes there's a reason for &quot;bad&quot; code</li><li><strong>Praise good work</strong>: Positive feedback matters too</li><li><strong>Don't take it personally</strong>: It's about the code, not you</li><li><strong>Learn from it</strong>: Every review is a learning opportunity</li></ul>
 <h2>The Result?</h2>
-<p>After that brutal first review, I:<br />- Learned more in one day than I had in weeks<br />- Became a better developer<br />- Started giving better reviews myself<br />- Realized code reviews are a gift, not a punishment</p>
+<p>After that brutal first review, I:</p>
+<ul><li>Learned more in one day than I had in weeks</li><li>Became a better developer</li><li>Started giving better reviews myself</li><li>Realized code reviews are a gift, not a punishment</li></ul>
 <p><strong>Remember:</strong> Code reviews aren't about finding fault. They're about making everyone better. The best teams have the best code reviews.</p>
 <p><strong>What's your code review story?</strong> Have you had a review that changed how you code? Share it - let's learn from each other!</p>
       <div class="article-footer">
@@ -95,7 +102,7 @@
     </article>
     <footer class="site-footer">
       <p><a href="https://rajan-thakkar-gules.vercel.app/">Portfolio</a> · <a href="https://rajan-thakkar-gules.vercel.app/blog/">Blog</a> · <a href="https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/">About Rajan Thakkar</a> · <a href="https://rajan-thakkar-gules.vercel.app/#contact">Contact</a></p>
-      <p>© 2026 Rajan Thakkar — Toronto, Canada</p>
+      <p>© 2026 Rajan Thakkar · Toronto, Canada</p>
     </footer>
   </main>
 </body>

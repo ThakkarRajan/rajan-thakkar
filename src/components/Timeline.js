@@ -3,57 +3,70 @@ import "../styles.css";
 
 const experienceEntries = [
   {
-    title: "SnapCycle – Full Stack Developer",
-    time: "Jun 2025 – Present",
+    title: "SnapCycle  -  Full Stack Developer",
+    time: "Jun 2025  -  Present",
   },
   {
-    title: "Freelance – Full Stack Developer",
-    time: "Jan 2025 – Present",
+    title: "Freelance  -  Full Stack Developer",
+    time: "Jan 2025  -  Present",
   },
   {
-    title: "Vosyn – Frontend Developer Intern",
-    time: "Aug 2024 – Jan 2025",
+    title: "Vosyn  -  Frontend Developer Intern",
+    time: "Aug 2024  -  Jan 2025",
   },
   {
-    title: "Inferenz – Machine Learning Intern",
-    time: "Sep 2021 – Jan 2022",
+    title: "Inferenz  -  Machine Learning Intern",
+    time: "Sep 2021  -  Jan 2022",
   },
 ];
 
 const educationEntries = [
   {
     title: "Mobile Application Development and Strategy - George Brown College",
-    time: "Jan 2024 – Dec 2024",
+    time: "Jan 2024  -  Dec 2024",
   },
   {
     title: "Big Data Solution Architecture - Conestoga College",
-    time: "Jan 2023 – Aug 2023",
+    time: "Jan 2023  -  Aug 2023",
   },
   {
     title:
       "M.Sc. in Artificial Intelligence and Machine Learning - Gujarat University",
-    time: "Jun 2020 – Jul 2022",
+    time: "Jun 2020  -  Jul 2022",
   },
   {
     title: "Bachelor of Computer Application - Marwadi University",
-    time: "Jul 2017 – Jun 2020",
+    time: "Jul 2017  -  Jun 2020",
   },
 ];
 
 const Timeline = () => (
   <>
-    <section id="timeline" className="timeline" itemScope itemType="https://schema.org/Person">
+    <section
+      id="timeline"
+      className="timeline"
+      itemScope
+      itemType="https://schema.org/Person"
+    >
       <h2 className="timeline-heading">Journey</h2>
 
       <h3 className="timeline-subheading">Experience</h3>
-      <div className="timeline-container" itemScope itemType="https://schema.org/ItemList">
+      <div
+        className="timeline-container"
+        itemScope
+        itemType="https://schema.org/ItemList"
+      >
         {experienceEntries.map((entry, i) => (
           <TimelineItem key={i} entry={entry} isLeft={i % 2 === 0} />
         ))}
       </div>
 
       <h3 className="timeline-subheading">Education</h3>
-      <div className="timeline-container" itemScope itemType="https://schema.org/ItemList">
+      <div
+        className="timeline-container"
+        itemScope
+        itemType="https://schema.org/ItemList"
+      >
         {educationEntries.map((entry, i) => (
           <TimelineItem key={i} entry={entry} isLeft={i % 2 === 0} />
         ))}

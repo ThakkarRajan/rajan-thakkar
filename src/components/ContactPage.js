@@ -28,19 +28,19 @@ const ContactPage = () => {
         "service_zzbkolu",
         "template_buinhql",
         form.current,
-        "N6ozcGGLHW_J-9dw6"
+        "N6ozcGGLHW_J-9dw6",
       )
       .then(
         () => {
-          showToast("ok", "Sent — I'll get back to you.");
+          showToast("ok", "Sent. I'll get back to you.");
           form.current.reset();
         },
         () => {
           showToast(
             "err",
-            "Form didn't send. Email me at rajanthakkar100@gmail.com instead."
+            "Form didn't send. Email me at rajanthakkar100@gmail.com instead.",
           );
-        }
+        },
       );
   };
 
@@ -48,13 +48,18 @@ const ContactPage = () => {
     <>
       <Starfield />
 
-      <section id="contact" className="contact-section" itemScope itemType="https://schema.org/ContactPage">
+      <section
+        id="contact"
+        className="contact-section"
+        itemScope
+        itemType="https://schema.org/ContactPage"
+      >
         <div className="contact-header">
           {/* <div className="contact-profile-ring" aria-hidden="true">
             <img
               className="contact-profile-img"
               src={profileImageSrc}
-              alt="Rajan Thakkar — full stack developer, Toronto, Canada — professional headshot"
+              alt="Rajan Thakkar, full stack developer, Toronto, Canada, professional headshot"
               title="Rajan Thakkar, full stack developer"
               width={192}
               height={192}
@@ -66,16 +71,24 @@ const ContactPage = () => {
               Get in touch
             </h2>
             <p className="contact-intro" itemProp="description">
-              I welcome messages about opportunities, collaboration, and technical projects.
+              Questions about work, contracts, or a project? Send a note.
             </p>
           </div>
         </div>
-        <div itemScope itemType="https://schema.org/Person" style={{display: 'none'}}>
+        <div
+          itemScope
+          itemType="https://schema.org/Person"
+          style={{ display: "none" }}
+        >
           <meta itemProp="name" content="Rajan Thakkar" />
           <meta itemProp="image" content={profileImageAbsoluteUrl} />
           <meta itemProp="email" content="rajanthakkar100@gmail.com" />
           <meta itemProp="telephone" content="+1-437-755-3112" />
-          <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+          <div
+            itemProp="address"
+            itemScope
+            itemType="https://schema.org/PostalAddress"
+          >
             <meta itemProp="addressLocality" content="Toronto" />
             <meta itemProp="addressRegion" content="Ontario" />
             <meta itemProp="addressCountry" content="CA" />
@@ -96,11 +109,21 @@ const ContactPage = () => {
           </button>
         </form>
 
-        <div className="contact-info" itemScope itemType="https://schema.org/ContactPoint">
+        <div
+          className="contact-info"
+          itemScope
+          itemType="https://schema.org/ContactPoint"
+        >
           <p className="contact-note">
-            <strong>Direct Contact:</strong><br />
-            <a href="mailto:rajanthakkar100@gmail.com" itemProp="email">rajanthakkar100@gmail.com</a><br />
-            <a href="tel:+14377553112" itemProp="telephone">+1 (437) 755-3112</a>
+            <strong>Direct Contact:</strong>
+            <br />
+            <a href="mailto:rajanthakkar100@gmail.com" itemProp="email">
+              rajanthakkar100@gmail.com
+            </a>
+            <br />
+            <a href="tel:+14377553112" itemProp="telephone">
+              +1 (437) 755-3112
+            </a>
           </p>
           <p className="contact-note">
             Prefer socials? Scroll up and click GitHub or LinkedIn!

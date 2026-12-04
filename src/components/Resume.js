@@ -4,7 +4,7 @@ import resumeConfig from "../config/resumeConfig.json";
 
 const Resume = () => {
   const [imageError, setImageError] = useState(false);
-  
+
   // Use local files from public folder
   const resumeUrls = {
     pdf: resumeConfig.resumePdfUrl || "/resume.pdf",
@@ -21,18 +21,26 @@ const Resume = () => {
         <h2 className="section-title">Resume</h2>
         <div style={{ textAlign: "center", padding: "2rem 0" }}>
           {imageError ? (
-            <div style={{
-              maxWidth: "400px",
-              width: "100%",
-              margin: "0 auto",
-              padding: "3rem",
-              background: "rgba(107, 193, 255, 0.1)",
-              border: "1px solid rgba(107, 193, 255, 0.3)",
-              borderRadius: "10px",
-              color: "#6bc1ff"
-            }}>
+            <div
+              style={{
+                maxWidth: "400px",
+                width: "100%",
+                margin: "0 auto",
+                padding: "3rem",
+                background: "rgba(107, 193, 255, 0.1)",
+                border: "1px solid rgba(107, 193, 255, 0.3)",
+                borderRadius: "10px",
+                color: "#6bc1ff",
+              }}
+            >
               <p>Resume preview unavailable</p>
-              <p style={{ fontSize: "0.9rem", marginTop: "0.5rem", color: "#ccc" }}>
+              <p
+                style={{
+                  fontSize: "0.9rem",
+                  marginTop: "0.5rem",
+                  color: "#ccc",
+                }}
+              >
                 Click below to view the PDF directly
               </p>
             </div>
