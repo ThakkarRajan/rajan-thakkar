@@ -45,17 +45,36 @@
       .noscript-fallback a {
         color: #0b5fff;
       }
-      #crawl-snapshot {
-        max-width: 42rem;
-        margin: 0 auto;
-        padding: 1.5rem 1.25rem 3rem;
-        font-family: system-ui, -apple-system, sans-serif;
-        line-height: 1.6;
-        color: #f2f2f5;
+      body {
+        margin: 0;
         background: #0f0f1a;
       }
-      #crawl-snapshot a { color: #8ecbff; }
-      #crawl-snapshot h1, #crawl-snapshot h2 { line-height: 1.25; }
+      .seo-crawl-snapshot {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .hero-profile-ring {
+        width: clamp(140px, 44vw, 240px);
+        height: clamp(140px, 44vw, 240px);
+        overflow: hidden;
+        border-radius: 50%;
+      }
+      .hero-profile-img {
+        width: 100%;
+        height: 100%;
+        max-width: 240px;
+        max-height: 240px;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+      }
     </style>
     <meta name="format-detection" content="telephone=yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -429,11 +448,10 @@
         </p>
       </div>
     </noscript>
-    <div id="root">
-      <!-- seo:snapshot:start -->
-      <div id="crawl-snapshot">
+    <!-- seo:snapshot:start -->
+      <div id="crawl-snapshot" class="seo-crawl-snapshot" aria-hidden="true">
       <figure>
-        <img src="https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-professional-headshot.jpg" alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada" width="819" height="819" />
+        <img src="https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-professional-headshot-480w.jpg" alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada" width="240" height="240" />
         <figcaption>Rajan Thakkar — also known as Thakkar Rajan — full stack developer, Toronto, Canada</figcaption>
       </figure>
       <h1>Rajan Thakkar</h1>
@@ -486,6 +504,6 @@
       <p>Email <a href="mailto:rajanthakkar100@gmail.com">rajanthakkar100@gmail.com</a> · +1-437-755-3112</p>
     </div>
       <!-- seo:snapshot:end -->
-    </div>
+    <div id="root"></div>
   </body>
 </html>

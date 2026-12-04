@@ -6,6 +6,7 @@ const today = new Date().toISOString().slice(0, 10);
 const origin = "https://rajan-thakkar-gules.vercel.app";
 const whoIsUrl = `${origin}/who-is-rajan-thakkar/`;
 const headshot = `${origin}/images/rajan-thakkar-professional-headshot.jpg`;
+const headshot480 = `${origin}/images/rajan-thakkar-professional-headshot-480w.jpg`;
 
 function postSlug(title) {
   return title
@@ -227,9 +228,9 @@ const indexHtml = pageShell({
 });
 fs.writeFileSync(path.join(blogDir, "index.html"), indexHtml);
 
-const snapshot = `<div id="crawl-snapshot">
+const snapshot = `<div id="crawl-snapshot" class="seo-crawl-snapshot" aria-hidden="true">
       <figure>
-        <img src="${headshot}" alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada" width="819" height="819" />
+        <img src="${headshot480}" alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada" width="240" height="240" />
         <figcaption>Rajan Thakkar — also known as Thakkar Rajan — full stack developer, Toronto, Canada</figcaption>
       </figure>
       <h1>Rajan Thakkar</h1>

@@ -16,7 +16,7 @@ const Hero = () => (
       <meta itemProp="url" content="https://rajan-thakkar-gules.vercel.app/" />
       <div className="hero-3d-card">
         <div className="card-content hero-card-content">
-          <div className="hero-profile-ring" aria-hidden="true">
+          <div className="hero-profile-ring">
             <img
               className="hero-profile-img"
               src={heroHeadshotSrc}
