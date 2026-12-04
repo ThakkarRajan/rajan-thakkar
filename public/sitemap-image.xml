@@ -8,7 +8,7 @@
         http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
   <url>
     <loc>https://rajan-thakkar-gules.vercel.app/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -20,6 +20,17 @@
       <image:loc>https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-professional-headshot.jpg</image:loc>
       <image:title>Rajan Thakkar — professional headshot</image:title>
       <image:caption>Portrait of Rajan Thakkar / Thakkar Rajan, full stack developer, Toronto. Contact and portfolio at rajan-thakkar-gules.vercel.app.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-professional-headshot.jpg</image:loc>
+      <image:title>Rajan Thakkar — Thakkar Rajan — official photo</image:title>
+      <image:caption>Who is Rajan Thakkar? Portrait of Rajan Thakkar (Thakkar Rajan), full stack developer, Toronto, Canada.</image:caption>
     </image:image>
   </url>
 </urlset>

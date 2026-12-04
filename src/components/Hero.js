@@ -9,18 +9,20 @@ const Hero = () => (
     <Starfield />
     <header className="hero-section" id="hero-section" itemScope itemType="https://schema.org/Person">
       <span itemProp="alternateName" className="hero-sr-only">
-        Rajan V. Thakkar · Thakkar Rajan
+        Rajan V. Thakkar · Thakkar Rajan · Rajan
       </span>
+      <meta itemProp="url" content="https://rajan-thakkar-gules.vercel.app/" />
       <div className="hero-3d-card">
         <div className="card-content hero-card-content">
           <div className="hero-profile-ring" aria-hidden="true">
             <img
               className="hero-profile-img"
               src={heroHeadshotSrc}
-              alt="Rajan Thakkar — full stack developer, Toronto, Canada — professional headshot"
+              alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada — professional photo"
               width={240}
               height={240}
               decoding="async"
+              fetchPriority="high"
               itemProp="image"
             />
           </div>

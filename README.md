@@ -1,87 +1,87 @@
-# 🚀 Rajan Thakkar – Developer Portfolio
+# Rajan Thakkar — Developer Portfolio
 
-Welcome to my personal developer portfolio, built to showcase my projects, skills, experience, and design capabilities. This is a fully responsive and interactive website created using modern frontend technologies, tailored for both desktop and mobile experiences.
+Official site for **Rajan Thakkar** (also **Thakkar Rajan** on some profiles): full stack developer in Toronto. React single-page app plus static HTML for SEO (blog posts, profile page, sitemaps). Hosted on [Vercel](https://rajan-thakkar-gules.vercel.app/).
 
-## 📹 Live Preview
+**Live:** [rajan-thakkar-gules.vercel.app](https://rajan-thakkar-gules.vercel.app/)
 
-Check out the demo video below for a full walkthrough:
+Walkthrough: [YouTube](https://www.youtube.com/watch?v=3dPKNPodXXU)
 
-[![Watch the video](https://img.youtube.com/vi/3dPKNPodXXU/0.jpg)](https://www.youtube.com/watch?v=3dPKNPodXXU)
+## Stack
 
+- React 19 · Create React App (`react-scripts`)
+- Vanilla CSS · EmailJS · react-icons
+- Vercel
 
-> _Click the image to watch the video on YouTube_
+## Pages & sections
 
-## 🧰 Tech Stack
+| Page / section | URL |
+| --- | --- |
+| Home (hero, projects, resume, contact) | [/](https://rajan-thakkar-gules.vercel.app/) |
+| Who is Rajan Thakkar? (photo + FAQ) | [/who-is-rajan-thakkar/](https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/) |
+| Blog index | [/blog/](https://rajan-thakkar-gules.vercel.app/blog/) |
+| Sitemap (HTML) | [/sitemap.html](https://rajan-thakkar-gules.vercel.app/sitemap.html) |
+| Hero | [/#hero-section](https://rajan-thakkar-gules.vercel.app/#hero-section) |
+| Timeline | [/#timeline](https://rajan-thakkar-gules.vercel.app/#timeline) |
+| Projects | [/#projects](https://rajan-thakkar-gules.vercel.app/#projects) |
+| Resume | [/#resume](https://rajan-thakkar-gules.vercel.app/resume.pdf) |
+| Contact | [/#contact](https://rajan-thakkar-gules.vercel.app/#contact) |
 
-- **React.js** – Core library for building UI  
-- **HTML5 & CSS3** – Structure and styling  
-- **JavaScript (ES6+)** – Interactivity and logic  
-- **Bootstrap / Tailwind / Vanilla CSS** – Responsive design  
-- **AOS (Animate on Scroll)** – Scroll-based animations  
-- **Git & GitHub** – Version control and deployment  
-- **Netlify / Vercel** – Hosting platform  
+In-app blog UI lives at `/#blog`. Each article is also a static page under `public/blog/<slug>/index.html` for search engines.
 
-## 🎨 Features
+## SEO & discovery
 
-- ✨ Hero section with animated intro  
-- 🧭 Smooth navigation across sections  
-- 🕰️ Experience timeline  
-- 💼 Project showcase with fun transitions  
-- 📄 Resume and contact section  
-- 🌊 SVG section dividers and parallax effects  
-- 🎯 Fully mobile responsive  
+- **Structured data** on the homepage: `Person`, `ProfilePage`, `WebSite`, `FAQPage` (who-is questions), plus section-specific types in `public/index.html`.
+- **`public/llms.txt`** — machine-oriented site map for assistants and crawlers.
+- **Google Search Console** — HTML file + meta tag verification in `public/` and `index.html` (leave in place after verification).
+- **Bing Webmaster** — meta verification in `index.html`.
 
-## 📂 Folder Structure
+### Sitemaps
 
+| File | URL |
+| --- | --- |
+| Index | [sitemap.xml](https://rajan-thakkar-gules.vercel.app/sitemap.xml) |
+| Pages | [sitemap-pages.xml](https://rajan-thakkar-gules.vercel.app/sitemap-pages.xml) |
+| Images | [sitemap-image.xml](https://rajan-thakkar-gules.vercel.app/sitemap-image.xml) |
 
-📁 public/
-📁 src/
-┣ 📁 components/
-┣ 📁 assets/
-┣ 📁 pages/
-┣ 📄 App.js
-┣ 📄 index.js
-┣ 📄 styles.css
+Regenerate static blog HTML, who-is page, crawl snapshot, and `sitemap-pages.xml` after editing posts in `src/components/Blog.js`:
 
-bash
-Copy
-Edit
+```bash
+node scripts/generate-seo-pages.js
+```
 
-## 🚀 Getting Started
+Submit [sitemap.xml](https://rajan-thakkar-gules.vercel.app/sitemap.xml) in Google Search Console.
 
-1. **Clone this repo**
-   ```bash
-   cd Rajan_Thakkar
-Install dependencies
+## Project layout
 
-bash
-Copy
-Edit
+```
+public/                 images, resume PDF, verification files, sitemaps, static blog & who-is HTML
+scripts/
+  generate-seo-pages.js blog + SEO artifact generator
+src/
+  components/           Hero, Timeline, Projects, Resume, Contact, Blog, Navbar, Footer
+  App.js
+  index.js
+  styles.css
+```
+
+## Run locally
+
+```bash
 npm install
-Run the app
-
-bash
-Copy
-Edit
 npm start
-📸 Screenshots
-Add screenshots of your site in desktop and mobile views here.
+```
 
-🔗 Live Website
-🌐 Visit my live portfolio here
+Production build:
 
-📬 Contact Me
-If you'd like to get in touch, feel free to connect with me:
+```bash
+npm run build
+```
 
-📧 thakkarrajanca@gmail.com
+## Contact
 
-🌐 rajan-thakkar-gules.vercel.app
+- Email: [rajanthakkar100@gmail.com](mailto:rajanthakkar100@gmail.com)
+- LinkedIn: [rajan-thakkar-dev](https://www.linkedin.com/in/rajan-thakkar-dev/)
+- GitHub: [ThakkarRajan](https://github.com/ThakkarRajan) · [thakkarrajan](https://github.com/thakkarrajan)
+- X: [@rajanthakkar_](https://x.com/rajanthakkar_)
 
-💼 LinkedIn
-
-🙌 Credits
-Thanks to open-source tools, UI libraries, and inspiration from the amazing developer community.
-
-📝 License
-This project is open-source and available under the MIT License.
-
+**Repo:** [github.com/ThakkarRajan/rajan-thakkar](https://github.com/ThakkarRajan/rajan-thakkar)

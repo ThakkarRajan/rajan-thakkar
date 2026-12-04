@@ -6,6 +6,7 @@ This file (`/llms.txt`) is the machine-oriented entry point for assistants and A
 
 ## Site sections (same origin)
 
+- [Who is Rajan Thakkar?](https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/): Official photo and answers for “who is Rajan Thakkar”, “who is Thakkar Rajan”, and “who is Rajan” (this developer).
 - [Home / hero](https://rajan-thakkar-gules.vercel.app/#hero-section): Name, role (Full Stack Developer), location (Toronto, Canada), tech focus.
 - [Journey / timeline](https://rajan-thakkar-gules.vercel.app/#timeline): Experience and education highlights.
 - [Projects](https://rajan-thakkar-gules.vercel.app/#projects): Portfolio case studies and links to live demos or repositories where public.

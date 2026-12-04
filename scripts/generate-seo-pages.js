@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const today = "2026-11-17";
+const today = new Date().toISOString().slice(0, 10);
 const origin = "https://rajan-thakkar-gules.vercel.app";
 
 function postSlug(title) {
@@ -198,9 +198,23 @@ const indexHtml = pageShell({
 });
 fs.writeFileSync(path.join(blogDir, "index.html"), indexHtml);
 
+const headshot = `${origin}/images/rajan-thakkar-professional-headshot.jpg`;
+const whoIsUrl = `${origin}/who-is-rajan-thakkar/`;
+
 const snapshot = `<div id="crawl-snapshot">
+      <figure>
+        <img src="${headshot}" alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada" width="819" height="819" />
+        <figcaption>Rajan Thakkar — also known as Thakkar Rajan — full stack developer, Toronto, Canada</figcaption>
+      </figure>
       <h1>Rajan Thakkar</h1>
-      <p>Full stack developer in Toronto, Ontario, Canada. React, Node.js, and TypeScript. Also listed as Thakkar Rajan on some profiles. Official site: <a href="${origin}/">rajan-thakkar-gules.vercel.app</a>.</p>
+      <p><strong>Thakkar Rajan</strong> · <strong>Rajan</strong> — same person. Full stack developer in Toronto, Ontario, Canada. React, Node.js, and TypeScript. Official site: <a href="${origin}/">${origin.replace("https://", "")}</a>. <a href="${whoIsUrl}">Who is Rajan Thakkar?</a></p>
+      <h2>Who is Rajan Thakkar?</h2>
+      <p>Rajan Thakkar is a full stack developer in Toronto, Canada. Portfolio, photo, resume, projects, and contact at <a href="${origin}/">${origin}</a>.</p>
+      <h2>Who is Thakkar Rajan?</h2>
+      <p>Thakkar Rajan is Rajan Thakkar—the name order used on some LinkedIn and GitHub profiles. One developer; same photo and site.</p>
+      <h2>Who is Rajan?</h2>
+      <p>Here, Rajan means Rajan Thakkar, Toronto full stack developer. See <a href="${whoIsUrl}">who is Rajan Thakkar</a> for the official profile and headshot.</p>
+      <p>Full stack developer in Toronto, Ontario, Canada. React, Node.js, and TypeScript. Also listed as Thakkar Rajan on some profiles.</p>
       <p>Building software that balances product thinking, technical depth, and real usability. Web and mobile applications designed to perform well, scale cleanly, and deliver value beyond the first release.</p>
       <h2>Experience</h2>
       <ul>
@@ -238,11 +252,120 @@ const nextIndex = indexHtmlSource.replace(
 );
 fs.writeFileSync(indexPath, nextIndex);
 
+const faqJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Who is Rajan Thakkar?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Rajan Thakkar is a full stack developer in Toronto, Ontario, Canada. Official photo and portfolio: ${origin}/ and ${origin}/who-is-rajan-thakkar/.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who is Thakkar Rajan?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Thakkar Rajan is the same person as Rajan Thakkar, a Toronto full stack developer. Official site: ${origin}/.`,
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who is Rajan?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `On ${origin}, Rajan refers to Rajan Thakkar (Thakkar Rajan), full stack developer in Toronto. Profile: ${origin}/who-is-rajan-thakkar/.`,
+      },
+    },
+  ],
+});
+
+const personJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${origin}/#person`,
+  name: "Rajan Thakkar",
+  alternateName: ["Thakkar Rajan", "Rajan V. Thakkar", "Rajan"],
+  url: origin,
+  image: {
+    "@type": "ImageObject",
+    url: headshot,
+    contentUrl: headshot,
+    width: 819,
+    height: 819,
+    caption: "Rajan Thakkar (Thakkar Rajan), full stack developer, Toronto",
+  },
+  jobTitle: "Full Stack Developer",
+  worksFor: { "@type": "Organization", name: "SnapCycle" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Toronto",
+    addressRegion: "Ontario",
+    addressCountry: "CA",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/rajan-thakkar-dev/",
+    "https://github.com/thakkarrajan",
+    "https://github.com/ThakkarRajan",
+    "https://x.com/rajanthakkar_",
+  ],
+});
+
+const whoIsDir = path.join(root, "public/who-is-rajan-thakkar");
+fs.mkdirSync(whoIsDir, { recursive: true });
+const whoIsHtml = pageShell({
+  ogType: "profile",
+  title: "Who is Rajan Thakkar? | Thakkar Rajan | Photo & Profile",
+  description:
+    "Who is Rajan Thakkar? Rajan Thakkar (Thakkar Rajan) is a full stack developer in Toronto, Canada—photo, bio, and official portfolio.",
+  canonical: whoIsUrl,
+  jsonLd: `[${personJsonLd},${faqJsonLd}]`,
+  body: `<figure>
+      <img src="${headshot}" alt="Photo of Rajan Thakkar, also known as Thakkar Rajan — full stack developer, Toronto, Canada" width="819" height="819" />
+      <figcaption>Rajan Thakkar · Thakkar Rajan — Toronto, Canada</figcaption>
+    </figure>
+    <h1>Rajan Thakkar</h1>
+    <p>Also known as <strong>Thakkar Rajan</strong> and <strong>Rajan</strong> on social profiles. Full stack developer in Toronto, Ontario, Canada.</p>
+    <p><a href="${origin}/">Official portfolio</a> · <a href="${origin}/#contact">Contact</a> · <a href="${origin}/resume.pdf">Resume (PDF)</a></p>
+    <h2>Who is Rajan Thakkar?</h2>
+    <p>Rajan Thakkar builds web and mobile products with React, Node.js, TypeScript, and modern cloud tooling. He works as a full stack developer in Toronto and publishes projects, a developer blog, and an open resume on <a href="${origin}/">${origin.replace("https://", "")}</a>.</p>
+    <h2>Who is Thakkar Rajan?</h2>
+    <p><strong>Thakkar Rajan</strong> is the same individual as Rajan Thakkar—family-name-first ordering on LinkedIn and GitHub. One person, one official site, one professional headshot.</p>
+    <h2>Who is Rajan?</h2>
+    <p>If you searched for <strong>Rajan</strong> and mean the Toronto developer behind this site, that is <strong>Rajan Thakkar</strong> (Thakkar Rajan). For other people named Rajan, check context; this page is the authoritative profile for this developer.</p>
+    <h2>Profiles</h2>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/rajan-thakkar-dev/">LinkedIn — Rajan Thakkar</a></li>
+      <li><a href="https://github.com/thakkarrajan">GitHub — thakkarrajan</a></li>
+      <li><a href="https://github.com/ThakkarRajan">GitHub — ThakkarRajan</a></li>
+      <li><a href="https://x.com/rajanthakkar_">X — @rajanthakkar_</a></li>
+    </ul>`,
+});
+fs.writeFileSync(path.join(whoIsDir, "index.html"), whoIsHtml);
+
 const urls = [
   { loc: `${origin}/`, priority: "1.0" },
+  { loc: whoIsUrl, priority: "0.95" },
   { loc: `${origin}/blog/`, priority: "0.8" },
   ...entries.map((post) => ({ loc: post.url, priority: "0.7" })),
   { loc: `${origin}/resume.pdf`, priority: "0.4" },
+  { loc: `${origin}/sitemap.html`, priority: "0.3" },
+];
+
+const sectionLinks = [
+  ["Home", `${origin}/`],
+  ["Who is Rajan Thakkar?", whoIsUrl],
+  ["Experience", `${origin}/#timeline`],
+  ["Projects", `${origin}/#projects`],
+  ["Resume", `${origin}/#resume`],
+  ["Contact", `${origin}/#contact`],
+  ["Blog (on-site)", `${origin}/#blog`],
+  ["Blog (articles)", `${origin}/blog/`],
+  ["Resume PDF", `${origin}/resume.pdf`],
+  ["XML sitemap", `${origin}/sitemap.xml`],
 ];
 
 const urlset = `<?xml version="1.0" encoding="UTF-8"?>
@@ -260,6 +383,35 @@ ${urls
 </urlset>
 `;
 fs.writeFileSync(path.join(root, "public/sitemap-pages.xml"), urlset);
+
+const sitemapHtml = pageShell({
+  ogType: "website",
+  title: "Sitemap | Rajan Thakkar",
+  description:
+    "All pages on rajan-thakkar-gules.vercel.app: portfolio sections, blog articles, and resume.",
+  canonical: `${origin}/sitemap.html`,
+  jsonLd: JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Sitemap",
+    url: `${origin}/sitemap.html`,
+    isPartOf: { "@id": `${origin}/#website` },
+  }),
+  body: `<h1>Sitemap</h1>
+    <p>Pages on <a href="${origin}/">rajan-thakkar-gules.vercel.app</a>.</p>
+    <h2>Site sections</h2>
+    <ul>
+      ${sectionLinks.map(([label, href]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("\n")}
+    </ul>
+    <h2>Blog articles</h2>
+    <ul>
+      ${entries
+        .map((post) => `<li><a href="${post.url}">${escapeHtml(post.title)}</a></li>`)
+        .join("\n")}
+    </ul>
+    <p>Machine-readable: <a href="${origin}/sitemap.xml">sitemap.xml</a> (index), <a href="${origin}/sitemap-pages.xml">sitemap-pages.xml</a>, <a href="${origin}/sitemap-image.xml">sitemap-image.xml</a>.</p>`,
+});
+fs.writeFileSync(path.join(root, "public/sitemap.html"), sitemapHtml);
 
 for (const file of ["sitemap.xml", "sitemap-image.xml"]) {
   const full = path.join(root, "public", file);
