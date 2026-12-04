@@ -1105,6 +1105,10 @@ body {
   margin-top: 4rem;
 }
 
+.footer a {
+  color: #8ecbff;
+}
+
 /* === REVEAL ANIMATION === */
 .reveal {
   opacity: 0;

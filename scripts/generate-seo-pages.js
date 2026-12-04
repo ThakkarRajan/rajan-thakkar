@@ -112,6 +112,9 @@ const pageShell = ({ title, description, canonical, body, jsonLd, ogType = "arti
     h1 { line-height: 1.25; font-size: 2rem; }
     .meta { color: #b7b7c4; }
     nav { margin-bottom: 1.5rem; }
+    figure { margin: 0 0 1.5rem; }
+    figure img { width: min(100%, 280px); height: auto; border-radius: 50%; display: block; margin: 0 auto; }
+    figcaption { text-align: center; color: #b7b7c4; margin-top: 0.75rem; font-size: 0.95rem; }
   </style>
 </head>
 <body>
