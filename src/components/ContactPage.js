@@ -9,13 +9,15 @@ const profileImageAbsoluteUrl = `${SITE_ORIGIN}${process.env.PUBLIC_URL}${profil
 
 const ContactPage = () => {
   const form = useRef();
-  const [toastMessage, setToastMessage] = useState("");
-  const [showToast, setShowToast] = useState(false);
+  const toastTimerRef = useRef(null);
+  const [toast, setToast] = useState(null);
 
-  const showSnackbar = (message) => {
-    setToastMessage(message);
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 3000);
+  const showToast = (kind, message) => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ kind, message });
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 4500);
   };
 
   const sendEmail = (e) => {
@@ -30,11 +32,14 @@ const ContactPage = () => {
       )
       .then(
         () => {
-          showSnackbar("Message sent successfully.");
+          showToast("ok", "Sent — I'll get back to you.");
           form.current.reset();
         },
         () => {
-          showSnackbar("Failed to send message. Please try again.");
+          showToast(
+            "err",
+            "Form didn't send. Email me at rajanthakkar100@gmail.com instead."
+          );
         }
       );
   };
@@ -102,7 +107,15 @@ const ContactPage = () => {
           </p>
         </div>
 
-        {showToast && <div className="snackbar">{toastMessage}</div>}
+        {toast && (
+          <div
+            className={`contact-toast contact-toast--${toast.kind}`}
+            role="status"
+            aria-live="polite"
+          >
+            {toast.message}
+          </div>
+        )}
       </section>
     </>
   );

@@ -1561,34 +1561,47 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.snackbar {
+.contact-toast {
   position: fixed;
-  bottom: 30px;
+  bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #1c1c1c;
-  color: #fff;
-  padding: 1rem 2rem;
-  border-radius: 10px;
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
   z-index: 1000;
-  font-weight: bold;
-  animation: fadeInOut 3s ease forwards;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #f2f2f5;
+  background: #161622;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  animation: contactToastIn 0.22s ease-out;
 }
 
-@keyframes fadeInOut {
-  0% {
+.contact-toast--ok {
+  border-left: 3px solid #6bc1ff;
+}
+
+.contact-toast--err {
+  border-left: 3px solid #f08a8a;
+}
+
+@keyframes contactToastIn {
+  from {
     opacity: 0;
-    transform: translateX(-50%) translateY(20px);
+    transform: translateX(-50%) translateY(10px);
   }
-  10%,
-  90% {
+  to {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-  100% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-toast {
+    animation: none;
   }
 }
 /* === BLOG SECTION === */
