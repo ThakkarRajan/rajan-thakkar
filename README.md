@@ -1,77 +1,61 @@
-# Rajan Thakkar — Developer Portfolio
+# Rajan Thakkar — portfolio
 
-Official site for **Rajan Thakkar** (also **Thakkar Rajan** on some profiles): full stack developer in Toronto. React single-page app plus static HTML for SEO (blog posts, profile page, sitemaps). Hosted on [Vercel](https://rajan-thakkar-gules.vercel.app/).
+My site: [rajan-thakkar-gules.vercel.app](https://rajan-thakkar-gules.vercel.app/)
 
-**Live:** [rajan-thakkar-gules.vercel.app](https://rajan-thakkar-gules.vercel.app/)
+Some profiles say **Thakkar Rajan** — same person. I'm a full stack developer in Toronto.
 
-Walkthrough: [YouTube](https://www.youtube.com/watch?v=3dPKNPodXXU)
+Video walkthrough: [YouTube](https://www.youtube.com/watch?v=3dPKNPodXXU)
+
+## What's in here
+
+React SPA (`src/`) for the main UI. Static files in `public/` for the blog, resume PDF, sitemaps, and Google/Bing verification stuff.
+
+| What | URL |
+| --- | --- |
+| Home | [/](https://rajan-thakkar-gules.vercel.app/) |
+| About / name search page | [/who-is-rajan-thakkar/](https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/) |
+| Blog | [/blog/](https://rajan-thakkar-gules.vercel.app/blog/) |
+| Resume PDF | [/resume.pdf](https://rajan-thakkar-gules.vercel.app/resume.pdf) |
+
+In-app anchors: `#hero-section`, `#timeline`, `#projects`, `#resume`, `#contact`, `#blog`.
+
+Blog posts are edited in `src/components/Blog.js`. The generator writes matching HTML under `public/blog/<slug>/`.
 
 ## Stack
 
-- React 19 · Create React App (`react-scripts`)
-- Vanilla CSS · EmailJS · react-icons
-- Vercel
+React 19, Create React App, plain CSS, EmailJS, react-icons. Deployed on Vercel.
 
-## Pages & sections
+## SEO files (if you're poking around)
 
-| Page / section | URL |
-| --- | --- |
-| Home (hero, projects, resume, contact) | [/](https://rajan-thakkar-gules.vercel.app/) |
-| Who is Rajan Thakkar? (photo + FAQ) | [/who-is-rajan-thakkar/](https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/) |
-| Blog index | [/blog/](https://rajan-thakkar-gules.vercel.app/blog/) |
-| Sitemap (HTML) | [/sitemap.html](https://rajan-thakkar-gules.vercel.app/sitemap.html) |
-| Hero | [/#hero-section](https://rajan-thakkar-gules.vercel.app/#hero-section) |
-| Timeline | [/#timeline](https://rajan-thakkar-gules.vercel.app/#timeline) |
-| Projects | [/#projects](https://rajan-thakkar-gules.vercel.app/#projects) |
-| Resume | [/#resume](https://rajan-thakkar-gules.vercel.app/resume.pdf) |
-| Contact | [/#contact](https://rajan-thakkar-gules.vercel.app/#contact) |
+- `public/index.html` — meta tags + JSON-LD
+- `public/llms.txt`
+- `public/sitemap.xml` (points at `sitemap-pages.xml` and `sitemap-image.xml`)
+- `public/sitemap.html` — human-readable link list
+- Don't delete `public/google529ff53728bd0410.html` or the Google meta tag in `index.html` after Search Console verification
 
-In-app blog UI lives at `/#blog`. Each article is also a static page under `public/blog/<slug>/index.html` for search engines.
-
-## SEO & discovery
-
-- **Structured data** on the homepage: `Person`, `ProfilePage`, `WebSite`, `FAQPage` (who-is questions), plus section-specific types in `public/index.html`.
-- **`public/llms.txt`** — machine-oriented site map for assistants and crawlers.
-- **Google Search Console** — HTML file + meta tag verification in `public/` and `index.html` (leave in place after verification).
-- **Bing Webmaster** — meta verification in `index.html`.
-
-### Sitemaps
-
-| File | URL |
-| --- | --- |
-| Index | [sitemap.xml](https://rajan-thakkar-gules.vercel.app/sitemap.xml) |
-| Pages | [sitemap-pages.xml](https://rajan-thakkar-gules.vercel.app/sitemap-pages.xml) |
-| Images | [sitemap-image.xml](https://rajan-thakkar-gules.vercel.app/sitemap-image.xml) |
-
-Regenerate static blog HTML, who-is page, crawl snapshot, and `sitemap-pages.xml` after editing posts in `src/components/Blog.js`:
+After you change blog posts:
 
 ```bash
 node scripts/generate-seo-pages.js
 ```
 
-Submit [sitemap.xml](https://rajan-thakkar-gules.vercel.app/sitemap.xml) in Google Search Console.
+That refreshes static blog pages, `/who-is-rajan-thakkar/`, the crawl snapshot in `index.html`, and `sitemap-pages.xml`.
 
-## Project layout
+## Layout
 
 ```
-public/                 images, resume PDF, verification files, sitemaps, static blog & who-is HTML
-scripts/
-  generate-seo-pages.js blog + SEO artifact generator
-src/
-  components/           Hero, Timeline, Projects, Resume, Contact, Blog, Navbar, Footer
-  App.js
-  index.js
-  styles.css
+public/
+scripts/generate-seo-pages.js
+src/components/   Hero, Timeline, Projects, Resume, Contact, Blog, Navbar, Footer
+src/App.js
 ```
 
-## Run locally
+## Local dev
 
 ```bash
 npm install
 npm start
 ```
-
-Production build:
 
 ```bash
 npm run build
@@ -79,9 +63,9 @@ npm run build
 
 ## Contact
 
-- Email: [rajanthakkar100@gmail.com](mailto:rajanthakkar100@gmail.com)
-- LinkedIn: [rajan-thakkar-dev](https://www.linkedin.com/in/rajan-thakkar-dev/)
-- GitHub: [ThakkarRajan](https://github.com/ThakkarRajan) · [thakkarrajan](https://github.com/thakkarrajan)
-- X: [@rajanthakkar_](https://x.com/rajanthakkar_)
+- [rajanthakkar100@gmail.com](mailto:rajanthakkar100@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/rajan-thakkar-dev/)
+- [GitHub — ThakkarRajan](https://github.com/ThakkarRajan) / [thakkarrajan](https://github.com/thakkarrajan)
+- [X @rajanthakkar_](https://x.com/rajanthakkar_)
 
-**Repo:** [github.com/ThakkarRajan/rajan-thakkar](https://github.com/ThakkarRajan/rajan-thakkar)
+Repo: [github.com/ThakkarRajan/rajan-thakkar](https://github.com/ThakkarRajan/rajan-thakkar)
