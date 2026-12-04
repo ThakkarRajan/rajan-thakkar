@@ -3,6 +3,9 @@ import "../styles.css";
 import RevealOnScroll from "./RevealOnScroll";
 import Starfield from "./Starfield";
 
+const SITE_ORIGIN = "https://rajan-thakkar-gules.vercel.app";
+const WHO_IS_URL = `${SITE_ORIGIN}/who-is-rajan-thakkar/`;
+
 const blogPosts = [
   {
     id: 1,
@@ -868,14 +871,18 @@ function postSlug(title) {
 const blogSchemaAuthor = {
   "@type": "Person",
   name: "Rajan Thakkar",
-  url: "https://rajan-thakkar-gules.vercel.app",
-  image: "https://rajan-thakkar-gules.vercel.app/images/rajan-thakkar-og.jpg",
+  url: SITE_ORIGIN,
+  image: `${SITE_ORIGIN}/images/rajan-thakkar-professional-headshot.jpg`,
   sameAs: [
     "https://www.linkedin.com/in/rajan-thakkar-dev/",
     "https://github.com/thakkarrajan",
     "https://x.com/rajanthakkar_",
   ],
 };
+
+function postPermalink(post) {
+  return `/blog/${postSlug(post.title)}/`;
+}
 
 const Blog = () => {
   const [selectedPost, setSelectedPost] = useState(null);
@@ -959,12 +966,12 @@ const Blog = () => {
               },
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": `https://rajan-thakkar-gules.vercel.app/#blog-post-${selectedPost.id}`
+                "@id": `${SITE_ORIGIN}${postPermalink(selectedPost)}`
               },
               "articleSection": selectedPost.category,
               "keywords": selectedPost.tags.join(", "),
               "inLanguage": "en-US",
-              "url": `https://rajan-thakkar-gules.vercel.app/#blog-post-${selectedPost.id}`,
+              "url": `${SITE_ORIGIN}${postPermalink(selectedPost)}`,
               "wordCount": selectedPost.content.split(/\s+/).length
             })
           }} />
@@ -978,7 +985,7 @@ const Blog = () => {
               <p className="blog-byline">
                 By{" "}
                 <span itemProp="author" itemScope itemType="https://schema.org/Person">
-                  <a href="https://rajan-thakkar-gules.vercel.app/" itemProp="url">
+                  <a href={WHO_IS_URL} itemProp="url">
                     <span itemProp="name">Rajan Thakkar</span>
                   </a>
                 </span>
@@ -1032,6 +1039,10 @@ const Blog = () => {
               <meta itemProp="publisher" content="Rajan Thakkar" />
               <meta itemProp="articleSection" content={selectedPost.category} />
               <meta itemProp="keywords" content={selectedPost.tags.join(", ")} />
+              <p className="blog-post-permalink">
+                Permalink:{" "}
+                <a href={postPermalink(selectedPost)}>{`${SITE_ORIGIN}${postPermalink(selectedPost)}`}</a>
+              </p>
               <button className="back-button" onClick={closePost}>
                 ← Back to Blog
               </button>
@@ -1050,7 +1061,11 @@ const Blog = () => {
           <h2 className="section-title">Developer blog</h2>
           <p className="section-subtitle">
             Articles by <strong>Rajan Thakkar</strong>, full stack developer in Toronto—tips and lessons for fellow developers, clients, and teams building
-            web and mobile products.
+            web and mobile products.{" "}
+            <a href="/blog/" className="blog-index-link">
+              Open blog index (full articles)
+            </a>
+            .
           </p>
         </div>
         
@@ -1091,12 +1106,12 @@ const Blog = () => {
                     },
                     "mainEntityOfPage": {
                       "@type": "WebPage",
-                      "@id": `https://rajan-thakkar-gules.vercel.app/#blog-post-${post.id}`
+                      "@id": `${SITE_ORIGIN}${postPermalink(post)}`
                     },
                     "articleSection": post.category,
                     "keywords": post.tags.join(", "),
                     "inLanguage": "en-US",
-                    "url": `https://rajan-thakkar-gules.vercel.app/#blog-post-${post.id}`
+                    "url": `${SITE_ORIGIN}${postPermalink(post)}`
                   })
                 }} />
                 <div className="blog-card-header">
@@ -1126,15 +1141,11 @@ const Blog = () => {
                   <div className="blog-card-meta">
                     <span>{post.readTime}</span>
                     <a
-                      href={`/blog/${postSlug(post.title)}/`}
+                      href={postPermalink(post)}
                       className="read-more-btn"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        openPost(post);
-                      }}
-                      aria-label={`Read more about ${post.title}`}
+                      aria-label={`Read full article: ${post.title}`}
                     >
-                      Read More →
+                      Read article →
                     </a>
                   </div>
                 </div>

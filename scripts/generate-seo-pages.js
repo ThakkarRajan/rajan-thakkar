@@ -4,6 +4,8 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const today = new Date().toISOString().slice(0, 10);
 const origin = "https://rajan-thakkar-gules.vercel.app";
+const whoIsUrl = `${origin}/who-is-rajan-thakkar/`;
+const headshot = `${origin}/images/rajan-thakkar-professional-headshot.jpg`;
 
 function postSlug(title) {
   return title
@@ -84,6 +86,37 @@ const projects = [
   ["My Alarm", "https://github.com/ThakkarRajan/MyAlarmByRajan", "Android alarm clock with snooze and dark mode."],
 ];
 
+const siteNavHtml = `<nav class="site-nav" aria-label="Site">
+      <a href="${origin}/">Home</a>
+      <span aria-hidden="true"> · </span>
+      <a href="${origin}/blog/">Blog</a>
+      <span aria-hidden="true"> · </span>
+      <a href="${whoIsUrl}">About</a>
+    </nav>`;
+
+const siteFooterHtml = `<footer class="site-footer">
+      <p><a href="${origin}/">Portfolio</a> · <a href="${origin}/blog/">Blog</a> · <a href="${whoIsUrl}">About Rajan Thakkar</a> · <a href="${origin}/#contact">Contact</a></p>
+      <p>© ${new Date().getFullYear()} Rajan Thakkar — Toronto, Canada</p>
+    </footer>`;
+
+const staticPageStyles = `
+    body { margin: 0; background: #0f0f1a; color: #f2f2f5; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; min-height: 70vh; }
+    a { color: #8ecbff; }
+    h1 { line-height: 1.25; font-size: 2rem; margin: 0.5rem 0 1rem; }
+    h2 { font-size: 1.25rem; margin: 1.75rem 0 0.75rem; line-height: 1.3; }
+    article ul { padding-left: 1.25rem; }
+    article li { margin-bottom: 0.35rem; }
+    .meta { color: #b7b7c4; }
+    .site-nav { margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .site-footer { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2.5rem; padding-top: 1.25rem; color: #b7b7c4; font-size: 0.9rem; text-align: center; }
+    .site-footer p { margin: 0.35rem 0; }
+    .article-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); color: #b7b7c4; font-size: 0.95rem; }
+    figure { margin: 0 0 1.5rem; }
+    figure img { width: min(100%, 280px); height: auto; border-radius: 50%; display: block; margin: 0 auto; }
+    figcaption { text-align: center; color: #b7b7c4; margin-top: 0.75rem; font-size: 0.95rem; }
+  `;
+
 const pageShell = ({ title, description, canonical, body, jsonLd, ogType = "article" }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,22 +138,13 @@ const pageShell = ({ title, description, canonical, body, jsonLd, ogType = "arti
   <meta name="twitter:image" content="${origin}/images/rajan-thakkar-og.jpg" />
   <link rel="icon" href="/favicon.ico" />
   <script type="application/ld+json">${jsonLd}</script>
-  <style>
-    body { margin: 0; background: #0f0f1a; color: #f2f2f5; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
-    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    a { color: #8ecbff; }
-    h1 { line-height: 1.25; font-size: 2rem; }
-    .meta { color: #b7b7c4; }
-    nav { margin-bottom: 1.5rem; }
-    figure { margin: 0 0 1.5rem; }
-    figure img { width: min(100%, 280px); height: auto; border-radius: 50%; display: block; margin: 0 auto; }
-    figcaption { text-align: center; color: #b7b7c4; margin-top: 0.75rem; font-size: 0.95rem; }
-  </style>
+  <style>${staticPageStyles}</style>
 </head>
 <body>
   <main>
-    <nav><a href="${origin}/">Rajan Thakkar</a> · <a href="${origin}/blog/">Blog</a></nav>
+    ${siteNavHtml}
     ${body}
+    ${siteFooterHtml}
   </main>
 </body>
 </html>
@@ -156,9 +180,11 @@ const entries = blogPosts.map((post) => {
     body: `<article>
       <p class="meta">${escapeHtml(post.category)} · <time datetime="${published}">${escapeHtml(post.date)}</time> · ${escapeHtml(post.readTime)}</p>
       <h1>${escapeHtml(post.title)}</h1>
-      <p>By <a href="${origin}/">Rajan Thakkar</a>, full stack developer in Toronto.</p>
+      <p>By <a href="${whoIsUrl}">Rajan Thakkar</a> (<a href="${whoIsUrl}">Thakkar Rajan</a>), full stack developer in Toronto.</p>
       ${markdownToHtml(post.content)}
-      <p><a href="${origin}/#contact">Contact Rajan Thakkar</a></p>
+      <div class="article-footer">
+        <p><a href="${origin}/blog/">← All blog posts</a> · <a href="${origin}/">Portfolio home</a> · <a href="${origin}/#contact">Contact</a></p>
+      </div>
     </article>`,
   });
   const dir = path.join(blogDir, slug);
@@ -189,7 +215,7 @@ const indexHtml = pageShell({
   canonical: `${origin}/blog/`,
   jsonLd: indexJsonLd,
   body: `<h1>Developer blog</h1>
-    <p>Articles by Rajan Thakkar, full stack developer in Toronto.</p>
+    <p>Articles by <a href="${whoIsUrl}">Rajan Thakkar</a> (Thakkar Rajan), full stack developer in Toronto. You can also browse posts in the <a href="${origin}/#blog">on-site blog section</a>.</p>
     <ul>
       ${entries
         .map(
@@ -200,9 +226,6 @@ const indexHtml = pageShell({
     </ul>`,
 });
 fs.writeFileSync(path.join(blogDir, "index.html"), indexHtml);
-
-const headshot = `${origin}/images/rajan-thakkar-professional-headshot.jpg`;
-const whoIsUrl = `${origin}/who-is-rajan-thakkar/`;
 
 const snapshot = `<div id="crawl-snapshot">
       <figure>

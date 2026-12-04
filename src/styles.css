@@ -2053,6 +2053,21 @@ body {
   text-align: center;
 }
 
+.blog-post-permalink {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: #b7b7c4;
+  word-break: break-all;
+}
+
+.blog-post-permalink a {
+  color: #8ecbff;
+}
+
+.blog-index-link {
+  color: #8ecbff;
+}
+
 /* Responsive hero glow */
 @media screen and (max-width: 768px) {
   .hero-glow {
