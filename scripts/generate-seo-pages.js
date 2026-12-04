@@ -75,7 +75,7 @@ const projects = [
   ["Zapphir", "https://zapphir.com", "AI-assisted medical care staffing platform, built end to end."],
   ["Harmony Salon", "https://harmony-salon.vercel.app/", "Bridal makeup and salon site with booking paths."],
   ["Circuit", "https://play.google.com/store/apps/details?id=com.snapcycle.circuit", "SnapCycle app: photo an item, get local sorting guidance."],
-  ["Selectext", "https://github.com/ThakkarRajan/Selectext", "Mac menu bar app that copies on-screen text with on-device OCR."],
+  ["Screen Text", "https://github.com/ThakkarRajan/screentext", "Menu bar screen OCR → clipboard. On-device Vision. No account."],
   ["Caliber Construction Dashboard", `${origin}/#projects`, "Construction project dashboard for tasks, progress, and analytics."],
   ["Liftmates Car-pool", "https://github.com/ThakkarRajan/liftmates-master", "Real-time carpooling app with Firebase."],
   ["Harsmo Ventures Website", "https://harsmo-ventures-1syw.vercel.app/", "Import-export company site."],

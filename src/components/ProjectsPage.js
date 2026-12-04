@@ -223,26 +223,26 @@ const projects = [
     },
   },
   {
-    id: "selectext",
-    title: "Selectext",
+    id: "screentext",
+    title: "Screen Text",
     filterKey: FILTER.MAC,
     type: "Mac App",
     tags: ["Swift", "macOS", "OCR", "Menu bar"],
     description:
-      "Menu bar app that copies text from anything on screen. Drag a region, on-device Vision OCR, straight to the clipboard. No account.",
-    liveUrl: null,
-    repoUrl: "https://github.com/ThakkarRajan/Selectext",
-    image: "/images/projects/selectext.png",
+      "Copy text from anything on screen. Menu bar OCR → clipboard. On-device Vision. No account.",
+    liveUrl: "https://github.com/ThakkarRajan/screentext",
+    repoUrl: "https://github.com/ThakkarRajan/screentext",
+    image: "/images/projects/screentext.png",
     thumbObjectFit: "contain",
     priority: 5,
     caseStudy: {
       problem:
         "Text locked in images, videos, and other apps is awkward to retype, and cloud OCR tools send that screen content off the machine.",
       solution:
-        "Built a Dock-less Mac menu bar app: global shortcut, region capture with ScreenCaptureKit, on-device Vision OCR, and local history.",
-      role: "Product and native macOS development — SwiftUI, AppKit, capture, OCR, and privacy model.",
+        "Shipped Screen Text — menu bar app with region capture, on-device Vision OCR, global shortcut (⌘⇧2), local history, and a DMG for install without Xcode.",
+      role: "Product and native macOS development — SwiftUI, AppKit, capture, OCR, branding, and release packaging.",
       outcome:
-        "Open-source MIT app on GitHub. Recognition stays on the Mac; paste with ⌘V. Build and run from Xcode on macOS 14+.",
+        "Open source at github.com/ThakkarRajan/screentext. Recognition stays on the Mac; paste with ⌘V. macOS 14+ (Sonoma).",
     },
   },
   {
