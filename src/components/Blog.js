@@ -15,7 +15,6 @@ const processBold = (text) => {
 };
 
 const SITE_ORIGIN = "https://rajan-thakkar-gules.vercel.app";
-const WHO_IS_URL = `${SITE_ORIGIN}/who-is-rajan-thakkar/`;
 
 const blogPosts = [
   {
