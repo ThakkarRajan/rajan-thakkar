@@ -2,7 +2,9 @@ import React from "react";
 import "../styles.css";
 import Starfield from "./Starfield";
 
-const heroHeadshotSrc = `${process.env.PUBLIC_URL}/images/rajan-thakkar-professional-headshot.jpg`;
+const heroHeadshotBase = `${process.env.PUBLIC_URL}/images/rajan-thakkar-professional-headshot`;
+const heroHeadshotSrc = `${heroHeadshotBase}.jpg`;
+const heroHeadshotSrcSet = `${heroHeadshotBase}-480w.jpg 480w, ${heroHeadshotSrc} 819w`;
 
 const Hero = () => (
   <>
@@ -18,6 +20,8 @@ const Hero = () => (
             <img
               className="hero-profile-img"
               src={heroHeadshotSrc}
+              srcSet={heroHeadshotSrcSet}
+              sizes="(max-width: 600px) 44vw, 240px"
               alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada — professional photo"
               width={240}
               height={240}

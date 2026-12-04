@@ -41,11 +41,15 @@ const Resume = () => {
               src={resumeUrls.preview}
               alt="Rajan Thakkar Full Stack Developer Resume - React Node.js JavaScript Expert Toronto Canada"
               title="Rajan Thakkar Developer Resume"
+              width={400}
+              height={518}
               loading="lazy"
+              decoding="async"
               onError={() => setImageError(true)}
               style={{
                 maxWidth: "400px",
                 width: "100%",
+                height: "auto",
                 boxShadow: "0 0 20px rgba(0,0,0,0.4)",
                 borderRadius: "10px",
               }}

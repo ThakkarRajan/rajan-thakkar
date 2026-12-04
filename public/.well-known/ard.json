@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:rajan-thakkar-gules.vercel.app:resource:llms-txt",
+      "displayName": "Rajan Thakkar site guide (llms.txt)",
+      "type": "text/plain",
+      "url": "https://rajan-thakkar-gules.vercel.app/llms.txt",
+      "representativeQueries": [
+        "Who is Rajan Thakkar?",
+        "Who is Thakkar Rajan?",
+        "What pages are on rajan-thakkar-gules.vercel.app?"
+      ]
+    },
+    {
+      "identifier": "urn:air:rajan-thakkar-gules.vercel.app:resource:who-is-profile",
+      "displayName": "Who is Rajan Thakkar — profile with photo",
+      "type": "text/html",
+      "url": "https://rajan-thakkar-gules.vercel.app/who-is-rajan-thakkar/",
+      "representativeQueries": [
+        "Who is Rajan Thakkar?",
+        "Who is Thakkar Rajan?",
+        "Show Rajan Thakkar photo and bio"
+      ]
+    },
+    {
+      "identifier": "urn:air:rajan-thakkar-gules.vercel.app:resource:sitemap",
+      "displayName": "Site URL list (sitemap.xml)",
+      "type": "application/xml",
+      "url": "https://rajan-thakkar-gules.vercel.app/sitemap.xml",
+      "representativeQueries": [
+        "List all pages on Rajan Thakkar portfolio",
+        "Where is the blog on this site?",
+        "Find resume and contact URLs"
+      ]
+    }
+  ]
+}
