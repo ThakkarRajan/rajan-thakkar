@@ -22,7 +22,7 @@ const Hero = () => (
               src={heroHeadshotSrc}
               srcSet={heroHeadshotSrcSet}
               sizes="(max-width: 600px) 44vw, 240px"
-              alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada — professional photo"
+              alt="Rajan Thakkar (Thakkar Rajan) — full stack developer, Toronto, Canada"
               width={240}
               height={240}
               decoding="async"

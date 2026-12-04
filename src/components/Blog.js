@@ -926,12 +926,6 @@ const Blog = () => {
     }
   }, [selectedPost]);
 
-  const openPost = (post) => {
-    setSelectedPost(post);
-    // Update URL hash
-    window.history.pushState(null, '', `#blog-post-${post.id}`);
-  };
-
   const closePost = () => {
     setSelectedPost(null);
     // Update URL hash back to blog section
